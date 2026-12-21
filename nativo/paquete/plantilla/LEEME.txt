@@ -1,0 +1,57 @@
+OLD PHONE ASSISTANT (paquete para cualquier PC con Windows 11)
+==============================================================
+
+Qué es: la webcam del móvil para Windows (con fondo desenfocado, encuadre, luz...), el puente con la app
+«Old Phone Assistant» del móvil (control del PC, transcripción, modo llamada) y el asistente que lo une
+todo. Todo va dentro de esta carpeta, también el Python: no hay que instalar nada más.
+
+Qué hace falta
+  - Windows 11 (Windows 10 no puede crear la cámara).
+  - Un móvil Android 12 o posterior con la app «Old Phone Assistant» y la depuración USB encendida
+    (Ajustes > Opciones de desarrollador > Depuración USB).
+  - El cable USB, al menos la primera vez.
+  - Solo se ha probado con un Samsung Galaxy Note 10+. Con otros móviles puede fallar algo: cuéntalo en
+    una incidencia del repositorio.
+
+Instalar
+  1. Deja esta carpeta donde quieras tenerla (por ejemplo en C:\OldPhoneAssistant). No la muevas después:
+     si la mueves, vuelve a lanzar Instalar.cmd desde el sitio nuevo.
+  2. Doble clic en Instalar.cmd.
+     Te saldrá el aviso de Windows para instalar la cámara: pulsa «Sí».
+  3. Enchufa el móvil. En el móvil, «¿Permitir depuración USB?»: marca «Permitir siempre desde este
+     ordenador» y pulsa Permitir.
+  4. Abre la app: se enlaza sola con este PC (sale el nombre del PC arriba). El primer móvil con la app
+     que enchufes por cable queda como el móvil del puente (se guarda en nativo\puente_portatil\movil.txt).
+
+Sin cable (opcional)
+  - Enciende «Depuración inalámbrica» en el móvil y ejecuta nativo\arranque\emparejar_wifi.ps1.
+  - La webcam por WiFi necesita además la depuración por WiFi de siempre (puerto 5555): crea un fichero
+    abrir_5555.txt en nativo\puente_portatil. Ojo: ese puerto queda abierto en cualquier WiFi a la que
+    se conecte el móvil, hasta que se reinicie.
+
+Desinstalar
+  Doble clic en Desinstalar.cmd (pide el aviso de Windows para quitar la cámara). Luego borra la carpeta.
+
+Bueno saber
+  - La copia sola de fotos al Escritorio está APAGADA en este paquete (copiaría la galería entera).
+    Para encenderla, borra fotos\copia_apagada.txt.
+  - Las transcripciones se guardan en la carpeta de tu usuario, en «Transcripciones», o en la carpeta que
+    elijas desde la app.
+  - Al encender cualquier efecto o fondo, la webcam la sirve la app del móvil; con todo apagado la sirve
+    el asistente con scrcpy (ese modo aún usa los números de cámara del Note 10+).
+  - 4K: interruptor en Cámara; apagado por defecto (en 4K el móvil se calienta).
+  - El menú de apps del móvil trae solo las de la lista que hay en este PC (y las webs). Si instalas
+    alguna después, vuelve a lanzar Instalar.cmd. La lista completa: nativo\puente_portatil\apps_todas.txt.
+  - El enlace con la app va por el cable (o la depuración por WiFi si la tienes encendida); la app no
+    usa Internet.
+
+Contenido
+  asistente_note10.py ..... asistente de la webcam (página local y cámara de Windows)
+  nativo\puente_portatil .. puente con la app (puente.exe) y sus ayudantes
+  nativo\audio_portatil ... envío del sonido del PC al móvil para la transcripción
+  camara_nativa ........... la cámara para Windows y sus scripts de instalación
+  scrcpy-win64-v5.0.1 ..... adb y el servidor de scrcpy (licencia Apache 2.0, ver LICENSE.txt)
+  python .................. Python 3.12 con PyAV, NumPy y Pillow (solo para esto; licencias en
+                            python\Lib\site-packages\*.dist-info)
+  app ..................... la app por si hay que volver a instalarla en el móvil
+                            (adb install -r app\app-*.apk, con el mismo móvil y la misma firma)

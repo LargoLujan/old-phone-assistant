@@ -1,0 +1,2 @@
+Chuleta para las llamadas: escribe aquí lo que quieras tener a mano (puntos del día, nombres, cifras).
+La app la enseña junto a la lente en «Modo llamada» y se actualiza sola al guardar.

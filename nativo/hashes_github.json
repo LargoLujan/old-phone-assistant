@@ -1,0 +1,32 @@
+{
+ "sherpa-onnx-v2.0.3-android.tar.bz2": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-android.tar.bz2",
+  "sha256": "2a30b222abae6d5cf544df4a1c27944279449c25dbb9c755097189cb45db1df0",
+  "size": 47988767
+ },
+ "sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.tar.bz2",
+  "sha256": "1495e91b59d7fc53ddca91f3431758ec99f8fa253fdb0e1e851be0f72b14b0f9",
+  "size": 487211443
+ },
+ "sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11.tar.bz2",
+  "sha256": "c6bf5e0df765f9d5b43bc9e0536d4b4b3e7d40bdf5ecf13e45f134c51c05ae3a",
+  "size": 475271763
+ },
+ "silero_vad.onnx": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+  "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+  "size": 643854
+ },
+ "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+  "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+  "size": 28281165
+ },
+ "sherpa-onnx-pyannote-segmentation-3-0.tar.bz2": {
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+  "sha256": null,
+  "size": 6958444
+ }
+}

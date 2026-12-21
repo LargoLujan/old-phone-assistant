@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Solo para la medición en segundo plano: servicio en primer plano y CPU despierta mientras mide.
+         El servicio se puede arrancar por adb con la pantalla bloqueada; DUMP hace que solo pueda el adb
+         (o el sistema), no otra app del móvil. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Vista previa de la cámara (0.5.0): solo con la app a la vista; el permiso se pide desde un botón de la sección Cámara. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- Webcam de la app (0.9.0): servicio en primer plano de tipo cámara (el permiso de tipo lo exige Android 14+;
+         en el Note, con Android 12, basta con el tipo). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <!-- MediaPipe (recorte de la persona, 0.9.4) arrastra datatransport, que sirve para mandar estadísticas de uso a
+         Google, y con él los permisos de red. La app no los necesita (habla con el portátil por adb): se quitan, así
+         no sale nada del móvil. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <!-- 1.0.3: sin cable (el USB-C del Note está roto). Al arrancar el móvil, la app enciende la «Depuración
+         inalámbrica» para que el portátil vuelva a conectar solo (ver DepuracionWifi.kt). WRITE_SECURE_SETTINGS solo
+         se puede dar por adb (pm grant) y la app solo lo usa para el ajuste adb_wifi_enabled. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />    <application
+        android:label="Old Phone Assistant"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:allowBackup="false">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="fullSensor"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Medición de los modelos de voz (se lanza por adb; ver MedicionActivity.kt). Fija en vertical y sin
+             recrearse al girar, para que una medición larga no se corte. -->
+        <activity
+            android:name=".MedicionActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" />
+        <!-- La transcripción del sonido del portátil: solo la arranca la propia app (botón Empezar). -->
+        <service
+            android:name=".TranscripcionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+        <!-- Webcam de la app: solo la arranca la propia app (MainActivity.onStart); la imagen la pide el portátil por
+             adb (enchufe local «note10mando_webcam», que solo atiende al uid del shell). Ver WebcamApp.kt. -->
+        <service
+            android:name=".WebcamService"
+            android:exported="false"
+            android:foregroundServiceType="camera" />
+        <service
+            android:name=".MedicionService"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:foregroundServiceType="dataSync" />
+        <!-- Reconexión sin cable (1.0.3). BOOT_COMPLETED solo lo puede mandar el sistema; la prueba a mano, solo el
+             adb (DUMP). -->
+        <receiver
+            android:name=".ArranqueReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name=".ArranquePruebaReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="es.note10.mando.DEPURACION_WIFI" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".DepuracionWifiJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

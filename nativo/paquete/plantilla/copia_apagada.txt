@@ -1,0 +1,2 @@
+Mientras exista este fichero, el asistente NO copia solo las fotos y vídeos del móvil al Escritorio de este PC.
+Bórralo para encender la copia (la primera vez copiará todo lo que haya en el móvil).

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Fondo del icono de Mando: el azul noche de la app con un brillo arriba a la derecha y una rejilla tenue. -->
+    <path android:pathData="M0,0 L108,0 L108,108 L0,108 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="70" android:centerY="30" android:gradientRadius="82">
+                <item android:offset="0" android:color="#FF1E3A5F" />
+                <item android:offset="0.5" android:color="#FF0B1220" />
+                <item android:offset="1" android:color="#FF060A14" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M18,40 L90,40 M18,52 L90,52 M18,64 L90,64 M43,18 L43,90 M55,18 L55,90" android:strokeColor="#1722D3EE" android:strokeWidth="0.6" />
+</vector>

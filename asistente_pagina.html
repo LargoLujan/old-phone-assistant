@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181d">
+<title>Note 10+ y el portátil</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<style>
+  :root { color-scheme: dark; --fondo:#16181d; --tarjeta:#22252c; --texto:#eceef2; --suave:#9aa1ad; --verde:#3ecf8e; --azul:#4c9aff; --rojo:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 16px 40px; background: var(--fondo); color: var(--texto);
+         font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 22px; margin: 4px 0 18px; font-weight: 650; }
+  .tarjeta { background: var(--tarjeta); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+  .titulo { font-size: 14px; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .estado { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .detalle { color: var(--suave); font-size: 15px; }
+  button { width: 100%; border: 0; border-radius: 14px; padding: 18px 14px; font: inherit; font-weight: 650;
+           margin-top: 14px; cursor: pointer; }
+  .principal { background: var(--verde); color: #0b1f16; font-size: 20px; }
+  .secundario { background: #343944; color: var(--texto); }
+  .peligro { background: #3a2a2d; color: #ffb3b3; }
+  .fila { display: flex; gap: 10px; }
+  .fila button { margin-top: 10px; padding: 14px 8px; font-weight: 600; }
+  .activo { outline: 3px solid var(--azul); }
+  .punto { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; background: var(--suave); vertical-align: 1px; }
+  .en_uso .punto { background: var(--rojo); box-shadow: 0 0 10px var(--rojo); }
+  .lista .punto { background: var(--verde); }
+  .error .estado { color: var(--rojo); }
+  [hidden] { display: none !important; }
+  /* móvil en horizontal (la app gira con el móvil): dos columnas, la webcam a la izquierda */
+  @media (orientation: landscape) {
+    body { padding: 10px 16px 18px; }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    #contenido { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+    #tInstalar { grid-column: 1 / -1; }
+    #tWebcam { grid-row: span 3; }
+    .tarjeta { padding: 14px; margin-bottom: 12px; }
+    button { padding: 13px 12px; margin-top: 10px; }
+    .fila button { padding: 11px 6px; margin-top: 8px; font-size: 15px; }
+    .principal { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<h1>Note 10+ y el portátil</h1>
+<main id="contenido">
+
+<div class="tarjeta" id="tInstalar" hidden>
+  <div class="titulo">App en la pantalla de inicio</div>
+  <div class="detalle" id="iTexto">Para tenerla a mano: menú <b>≡</b> de abajo › <b>Añadir página a</b> › <b>Pantalla de inicio</b>.</div>
+  <button class="secundario" id="bInstalar" hidden>Instalar la app «Webcam PC»</button>
+</div>
+
+<div class="tarjeta" id="tWebcam">
+  <div class="titulo">Webcam</div>
+  <div class="estado"><span class="punto"></span><span id="wEstado">…</span></div>
+  <div class="detalle" id="wDetalle"></div>
+  <button class="principal" id="bUsar" hidden>Usar como webcam</button>
+  <button class="secundario" id="bDejar" hidden>Dejar de usarla</button>
+  <div id="opciones" hidden>
+    <div class="fila">
+      <button class="secundario" data-camara="back">Principal</button>
+      <button class="secundario" data-camara="wide">Gran angular</button>
+      <button class="secundario" data-camara="front">Delantera</button>
+    </div>
+    <div class="fila">
+      <button class="secundario" id="bAuto">Giro automático</button>
+      <button class="secundario" id="bEspejo">Espejo</button>
+      <button class="secundario" id="b60">60 fps</button>
+    </div>
+    <div class="fila" id="filaGirar">
+      <button class="secundario" id="bGirar">Girar 180°</button>
+    </div>
+    <div class="detalle" id="n60" style="margin-top:10px"></div>
+  </div>
+</div>
+
+<div class="tarjeta">
+  <div class="titulo">Fotos nuevas</div>
+  <div class="detalle" id="fTexto">…</div>
+  <button class="secundario" id="bFotos">Buscar otra vez</button>
+</div>
+
+<div>
+<button class="peligro" id="bPantalla" style="margin-top:0">Apagar la pantalla del móvil</button>
+<div class="detalle" id="pie" style="margin-top:14px;text-align:center"></div>
+</div>
+</main>
+
+<script>
+const base = location.pathname.endsWith("/") ? location.pathname : location.pathname.replace(/[^/]*$/, "");
+let ajustes = {};
+
+async function accion(datos) {
+  const r = await fetch(base, { method: "POST", headers: { "Content-Type": "application/json", "X-Note10": "1" },
+                                body: JSON.stringify(datos) });
+  return r.ok ? r.json() : { resultado: "error " + r.status };
+}
+
+const TEXTOS = {
+  apagada: ["Apagada", "La quitaste de Windows. Pulsa el botón para volver a ponerla."],
+  arrancando: ["Preparando…", ""],
+  lista: ["Lista en Windows", "Elige «Note 10+» en Teams o en la app Cámara. La cámara del móvil se enciende sola al usarla."],
+  en_uso: ["En uso", ""],
+  error: ["Algo falló", ""],
+};
+
+function pintar(e) {
+  const w = e.webcam;
+  const t = TEXTOS[w.estado] || [w.estado, ""];
+  document.getElementById("tWebcam").className = "tarjeta " + w.estado;
+  document.getElementById("wEstado").textContent = t[0];
+  let detalle = w.detalle || t[1];
+  if (w.estado === "en_uso" && w.pedido && w.pedido.ancho && !w.detalle)
+    detalle = `Una aplicación la pide a ${w.pedido.ancho}x${w.pedido.alto} y ${w.pedido.fps || 30} fps.` +
+              (w.modo ? ` El móvil graba con la ${w.modo}.` : "") +
+              (e.ajustes.giro_auto ? ` Imagen girada ${w.giro}° según cómo está el móvil.` : "");
+  if (e.movil !== "conectado") detalle = "El móvil no está conectado (ni por cable ni por WiFi).";
+  document.getElementById("wDetalle").textContent = detalle;
+  const encendida = ["arrancando", "lista", "en_uso"].includes(w.estado);
+  document.getElementById("bUsar").hidden = encendida || e.movil !== "conectado";
+  document.getElementById("bDejar").hidden = !encendida;
+  document.getElementById("opciones").hidden = !encendida;
+  ajustes = e.ajustes;
+  document.querySelectorAll("[data-camara]").forEach(b => b.classList.toggle("activo", b.dataset.camara === ajustes.camara));
+  document.getElementById("bGirar").classList.toggle("activo", ajustes.girar === 180);
+  document.getElementById("bAuto").classList.toggle("activo", !!ajustes.giro_auto);
+  document.getElementById("filaGirar").hidden = !!ajustes.giro_auto;
+  document.getElementById("bEspejo").classList.toggle("activo", !!ajustes.espejo);
+  document.getElementById("b60").classList.toggle("activo", !!ajustes.fps60);
+  document.getElementById("n60").textContent = ajustes.fps60
+    ? "60 fps encendido: si la aplicación pide 60, la delantera va a 1080p y la principal a 720p (más fluido, más oscuro con poca luz). El gran angular se queda en 30."
+    : "60 fps apagado: siempre la máxima calidad a 30 fps.";
+  document.getElementById("fTexto").textContent = e.fotos.texto;
+  document.getElementById("bFotos").hidden = document.getElementById("bPantalla").hidden = e.movil !== "conectado";
+  ultimo = e;
+  pintarPie();
+}
+
+let ultimo = null;
+function pintarPie() {
+  const partes = [];
+  if (ultimo) partes.push("Asistente " + ultimo.version + (ultimo.via ? " · conectado por " + ultimo.via : ""));
+  if (candado) partes.push("pantalla siempre encendida");
+  document.getElementById("pie").textContent = partes.join(" · ");
+}
+
+async function refrescar() {
+  try {
+    const r = await fetch(base + "estado", { cache: "no-store" });
+    if (r.ok) pintar(await r.json());
+    else document.getElementById("wDetalle").textContent = "Página caducada: desconecta y vuelve a conectar el cable.";
+  } catch (_) {
+    document.getElementById("tWebcam").className = "tarjeta";
+    document.getElementById("wEstado").textContent = "Sin conexión con el portátil";
+    document.getElementById("wDetalle").textContent = "¿Está encendido el portátil y el móvil en la WiFi de casa? Se conecta solo en unos segundos. " +
+      "Si has reiniciado el móvil, enchúfalo una vez por cable.";
+    ["bUsar", "bDejar", "opciones", "bFotos", "bPantalla"].forEach(id => document.getElementById(id).hidden = true);
+    document.getElementById("fTexto").textContent = "Se ven cuando el portátil esté a la vista.";
+  }
+}
+
+document.getElementById("bUsar").onclick = async () => { document.getElementById("wEstado").textContent = "Preparando…"; await accion({ accion: "usar" }); refrescar(); };
+document.getElementById("bDejar").onclick = async () => { await accion({ accion: "dejar" }); refrescar(); };
+document.getElementById("bFotos").onclick = async () => { await accion({ accion: "fotos" }); refrescar(); };
+document.getElementById("bPantalla").onclick = () => accion({ accion: "apagar_pantalla" });
+document.querySelectorAll("[data-camara]").forEach(b => b.onclick = async () => { await accion({ accion: "ajustes", camara: b.dataset.camara }); refrescar(); });
+document.getElementById("bGirar").onclick = async () => { await accion({ accion: "ajustes", girar: ajustes.girar === 180 ? 0 : 180 }); refrescar(); };
+document.getElementById("bEspejo").onclick = async () => { await accion({ accion: "ajustes", espejo: !ajustes.espejo }); refrescar(); };
+document.getElementById("bAuto").onclick = async () => { await accion({ accion: "ajustes", giro_auto: !ajustes.giro_auto }); refrescar(); };
+document.getElementById("b60").onclick = async () => { await accion({ accion: "ajustes", fps60: !ajustes.fps60 }); refrescar(); };
+
+// el aviso del móvil se quita cuando tocas la página (no al abrirse: puede abrirse con el móvil bloqueado)
+document.addEventListener("pointerdown", () => accion({ accion: "visto" }), { once: true });
+refrescar();
+setInterval(refrescar, 1500);
+
+// app instalable: service worker (abre sin portátil) y aviso para ponerla en la pantalla de inicio
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+const instalada = matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+document.getElementById("tInstalar").hidden = instalada;
+let pedirInstalar = null;
+addEventListener("beforeinstallprompt", ev => {
+  ev.preventDefault();
+  pedirInstalar = ev;
+  document.getElementById("bInstalar").hidden = false;
+});
+document.getElementById("bInstalar").onclick = async () => {
+  if (!pedirInstalar) return;
+  pedirInstalar.prompt();
+  await pedirInstalar.userChoice;
+  pedirInstalar = null;
+  document.getElementById("bInstalar").hidden = true;
+};
+addEventListener("appinstalled", () => document.getElementById("tInstalar").hidden = true);
+
+// la app gira con el móvil aunque el giro automático del sistema esté bloqueado («any» = según el sensor)
+async function seguirPostura() {
+  if (!instalada || !screen.orientation || !screen.orientation.lock) return;
+  try { await screen.orientation.lock("any"); } catch (_) { /* el navegador no deja: manda el manifiesto */ }
+}
+// la pantalla no se apaga mientras la app está delante (el navegador suelta el candado al salir o al apagarla)
+let candado = null;
+async function pantallaEncendida() {
+  if (!("wakeLock" in navigator) || document.visibilityState !== "visible" || candado) return;
+  try {
+    candado = await navigator.wakeLock.request("screen");
+    candado.addEventListener("release", () => { candado = null; pintarPie(); });
+  } catch (_) { candado = null; }
+  pintarPie();
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") { pantallaEncendida(); seguirPostura(); }
+});
+pantallaEncendida();
+seguirPostura();
+</script>
+</body>
+</html>

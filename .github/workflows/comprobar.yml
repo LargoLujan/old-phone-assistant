@@ -1,0 +1,66 @@
+# Comprobación en cada cambio: que no se suba nada privado y que los scripts no tengan errores de sintaxis.
+name: Comprobar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Nada privado en el repositorio
+        run: |
+          prohibidos=$(git ls-files | grep -E '(^asistente_ajustes\.json$|^chuleta\.txt$|\.log$|\.jsonl$|\.(mp4|mov|jpe?g|heic)$|\.(exe|dll|lib|obj|pdb|pch|so|apk|aab|zip)$|(^|/)local\.properties$|^fotos/.*\.(json|txt)$|^webcam/.*\.png$|^pruebas_camara/|^fondos_muestras/|^nativo/puente_portatil/((fondo|micro|carpeta|apps).*\.txt|webcam_fondo_estado\.json)$)' || true)
+          if [ -n "$prohibidos" ]; then
+            echo "::error::Hay ficheros que no deben subirse:"
+            echo "$prohibidos"
+            exit 1
+          fi
+          echo "Ningún fichero privado."
+
+      - name: Ningún fichero de más de 5 MB
+        run: |
+          grandes=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '$1 > 5242880')
+          if [ -n "$grandes" ]; then
+            echo "::error::Ficheros demasiado grandes:"
+            echo "$grandes"
+            exit 1
+          fi
+          echo "Todos por debajo de 5 MB."
+
+      - name: Python sin errores de sintaxis
+        run: |
+          python3 - <<'FIN'
+          import subprocess, sys
+          ficheros = subprocess.run(['git', 'ls-files', '*.py'], capture_output=True, text=True).stdout.splitlines()
+          mal = 0
+          for f in ficheros:
+              try:
+                  compile(open(f, encoding='utf-8-sig').read(), f, 'exec')
+              except SyntaxError as e:
+                  print(f"::error file={f},line={e.lineno}::{e.msg}")
+                  mal += 1
+          print(f"{len(ficheros)} ficheros .py revisados, {mal} con errores.")
+          sys.exit(1 if mal else 0)
+          FIN
+
+      - name: PowerShell sin errores de sintaxis
+        shell: pwsh
+        run: |
+          $mal = 0
+          $ficheros = git ls-files '*.ps1'
+          foreach ($f in $ficheros) {
+            $errores = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f).Path, [ref]$null, [ref]$errores) | Out-Null
+            if ($errores) { Write-Host "::error file=$f::$($errores[0].Message)"; $mal++ }
+          }
+          Write-Host "$($ficheros.Count) ficheros .ps1 revisados, $mal con errores."
+          if ($mal) { exit 1 }

@@ -1,0 +1,18 @@
+# Apps que el mando del móvil puede abrir en este PC. El instalador deja en apps.txt solo las que hay aquí.
+# Una por línea:   id | Nombre | destino | icono (opcional)
+#   id: minúsculas, números o _ (máx. 24); es lo único que manda el móvil.
+#   Nombre: no se ve debajo del icono, pero lo lee el lector de pantalla.
+#   destino: el AppID del menú Inicio (en PowerShell: Get-StartApps) o una web que empiece por https://
+#   icono: un .png de la carpeta «iconos» (para las webs, que no traen icono).
+# Salen en este orden. El puente vuelve a leer apps.txt cada vez que el móvil se conecta.
+vscode     | Visual Studio Code     | Microsoft.VisualStudioCode
+teams      | Teams                  | MSTeams_8wekyb3d8bbwe!MSTeams
+outlook    | Outlook                | Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows
+edge       | Edge                   | MSEdge
+chrome     | Chrome                 | Chrome
+terminal   | Terminal               | Microsoft.WindowsTerminal_8wekyb3d8bbwe!App
+explorador | Explorador de archivos | Microsoft.Windows.Explorer
+whatsapp   | WhatsApp               | 5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App
+telegram   | Telegram               | Telegram.TelegramDesktop
+spotify    | Spotify                | SpotifyAB.SpotifyMusic_zpdnekdrzrea0!Spotify
+youtube    | YouTube                | https://www.youtube.com/

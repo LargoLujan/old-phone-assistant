@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compilar el ejemplo de cámara virtual (pensado para VS 2026) con Build Tools 2019 (v142),
+     usando las cabeceras y bibliotecas del kit de Windows 11 sacadas de los paquetes NuGet oficiales
+     (sin instalar nada). Se pasa a MSBuild con -p:ForceImportBeforeCppTargets=<este fichero>. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <KitInc>$(MSBuildThisFileDirectory)paquetes\Microsoft.Windows.SDK.CPP.10.0.26100.9457\c\Include\10.0.26100.0</KitInc>
+    <KitLib>$(MSBuildThisFileDirectory)paquetes\Microsoft.Windows.SDK.CPP.x64.10.0.26100.9457\c</KitLib>
+    <IncludePath>$(VC_IncludePath);$(KitInc)\ucrt;$(KitInc)\um;$(KitInc)\shared;$(KitInc)\winrt;$(KitInc)\cppwinrt</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x64);$(KitLib)\um\x64;$(KitLib)\ucrt\x64</LibraryPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/await %(AdditionalOptions)</AdditionalOptions>
+      <!-- CRT estatico: la DLL la cargan servicios de Windows; que no dependa del redistribuible de VC++ -->
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+    <Link>
+      <AdditionalDependencies>WindowsApp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>
