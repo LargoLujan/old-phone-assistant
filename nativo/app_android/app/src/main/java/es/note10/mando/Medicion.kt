@@ -54,7 +54,7 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 
 /*
- * Medición de los modelos de voz en el propio Note (fase 1 de plan_nativo.md, 7-12-2026).
+ * Medición de los modelos de voz en el propio Note.
  * Se lanza por adb y escribe una línea JSON por resultado en
  *   /sdcard/Android/data/es.note10.mando/files/medicion/<prueba>-<fecha>.jsonl
  * (cada línea se guarda en cuanto se sabe: si se corta el cable no se pierde lo medido).
@@ -66,7 +66,7 @@ import java.util.concurrent.atomic.AtomicReference
  *
  * «ritmo» es la prueba que decide: el modelo del directo recibe el audio a ritmo real (un trozo cada trozoMs)
  * mientras Parakeet refina cada frase y CAM++ saca su huella de voz, a la vez. Criterio fijado ANTES de medir
- * (7-12, igual para Nemotron y Kroko): en el último minuto, p95 del trozo < la mitad del trozo, máximo < el trozo
+ * (igual para Nemotron y Kroko): en el último minuto, p95 del trozo < la mitad del trozo, máximo < el trozo
  * entero; Parakeet con p95 de RTF < 0,5. Con Kroko, además, cuántas frases acierta de idioma.
  *
  * Las frases se cortan donde empieza cada una (en la app real lo hará el detector de voz Silero).
@@ -113,7 +113,7 @@ class Medicion(private val ctx: Context, private val datos: Bundle) {
                 )
                 "escucha" -> escucha(
                     hilos = datos.getInt("hilos", 1), hilosP = datos.getInt("hilosP", 2),
-                    // por defecto, lo mejor medido con YouTube el 7-12 (ver LEEME): 1 s de silencio corta la frase,
+                    // por defecto, lo mejor medido con vídeos de YouTube: 1 s de silencio corta la frase,
                     // Parakeet recibe al menos 3 s y el directo se cierra con 2 s de silencio (con 0,66 cortaba la última palabra)
                     umbralVad = datos.getFloat("umbralVad", 0.5f), silencioMin = datos.getFloat("silencioMin", 1.0f),
                     vozMax = datos.getFloat("vozMax", 15f), umbralVoz = datos.getFloat("umbralVoz", 0.5f),
@@ -407,9 +407,9 @@ class Medicion(private val ctx: Context, private val datos: Bundle) {
      * Escucha (fase 3): el audio llega del portátil (enviar_audio.exe, por «adb forward» a un socket local que solo
      * acepta a adb) y se transcribe como lo hace la app: Silero corta las frases, el Kroko-es las escribe en directo,
      * Parakeet las refina, CAM++ dice quién habla y el idioma sale del texto de Parakeet. El código es el de Voz.kt,
-     * el mismo que usa la pestaña Transcripción (desde el 7-12, antes estaba aquí).
+     * el mismo que usa la pestaña Transcripción (antes estaba aquí).
      * El tiempo es el del audio (muestras recibidas), no el reloj del móvil.
-     * Criterio (fijado antes de probar, 7-12): carga del directo (cálculo / audio) < 0,5 cada minuto; retraso sobre el
+     * Criterio (fijado antes de probar): carga del directo (cálculo / audio) < 0,5 cada minuto; retraso sobre el
      * mínimo con p95 < 0,5 s y sin crecer; Parakeet RTF p95 < 0,5.
      *
      *   adb forward tcp:28650 localabstract:note10mando_audio

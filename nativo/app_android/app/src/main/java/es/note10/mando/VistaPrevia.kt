@@ -42,7 +42,7 @@ import kotlin.math.abs
 import kotlin.math.max
 
 /**
- * Vista previa de la cámara del móvil (0.5.0, el usuario 8-12): dentro de la lente de la tarjeta Cámara y, más grande, en la
+ * Vista previa de la cámara del móvil (0.5.0): dentro de la lente de la tarjeta Cámara y, más grande, en la
  * sección Cámara. La cámara del móvil la usa también la webcam del PC (el servidor de scrcpy que arranca el asistente),
  * y aquí manda SIEMPRE la webcam:
  *  - solo se abre con el portátil conectado, la webcam «lista» o «apagada» y TODAS las cámaras del móvil libres

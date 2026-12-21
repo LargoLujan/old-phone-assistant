@@ -48,7 +48,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Perfiles (0.6.0, el usuario 8-12): se tocan en la «M» del menú. Cada uno tiene nombre, foto o icono, el color del anillo y
+ * Perfiles (0.6.0): se tocan en la «M» del menú. Cada uno tiene nombre, foto o icono, el color del anillo y
  * sus propios ajustes (idioma, animaciones reducidas y los de transcripción). Todo se queda en el móvil: nada va al
  * portátil ni a los registros.
  *

@@ -24,8 +24,8 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
 
 /**
- * La GPU del móvil prepara la imagen de la webcam (8-12-2026, a petición del usuario: «que todo el cómputo lo haga el
- * móvil», el portátil solo decodifica y copia). La cámara escribe en una textura y aquí se dibuja en la superficie
+ * La GPU del móvil prepara la imagen de la webcam (todo el cómputo lo hace el
+ * móvil; el portátil solo decodifica y copia). La cámara escribe en una textura y aquí se dibuja en la superficie
  * del codificador ya girada, en espejo si toca, recortada al formato de la imagen pedida y escalada a su tamaño
  * exacto.
  *
@@ -54,7 +54,7 @@ class Lienzo(private val salida: Surface, val ancho: Int, val alto: Int, private
              private val efectos: Efectos = Efectos()) {
 
     /**
-     * Efectos de estudio (9-12-2026). Ninguno toca la imagen si no hay persona: sin máscara no hay zoom (imagen
+     * Efectos de estudio. Ninguno toca la imagen si no hay persona: sin máscara no hay zoom (imagen
      * entera) ni luz. [encuadre]: la imagen sigue a la persona con zoom suave ([Encuadre]). [luz]: luz de relleno
      * en la cara, 0-1. [ruido]: menos ruido entre cuadros (cada punto se mezcla con el del cuadro anterior si casi no
      * ha cambiado). [prueba]: una persona de mentira (cabeza y hombros que se mueven y cambian de tamaño) en vez del
@@ -191,7 +191,7 @@ class Lienzo(private val salida: Surface, val ancho: Int, val alto: Int, private
         /**
          * Réflex, paso 2: desenfoque en disco (48 lecturas en espiral, como el diafragma de un objetivo) en el que lo
          * casi blanco pesa algo más (como las luces en una foto con poca profundidad de campo).
-         * 1.0.2 (10-12-2026): El usuario vio que «desenfoca raro». Dos fallos, vistos en una simulación con la habitación
+         * 1.0.2: el desenfoque salía raro. Dos fallos, vistos en una simulación con la habitación
          * vacía: (1) con el disco a lado corto 135 y radio 9, las 48 lecturas quedaban a ~2,3 puntos unas de otras y
          * cada luz pequeña salía como una nube de puntitos en espiral (el dibujo de las lecturas), no como un círculo;
          * (2) todo lo que pasaba de 0,6 de brillo pesaba hasta 9 veces más, y en una habitación clara eso es casi
@@ -255,7 +255,7 @@ class Lienzo(private val salida: Surface, val ancho: Int, val alto: Int, private
             }
         """
         /*
-         * Afinado (0.9.6, 8-12 por la tarde): filtro guiado rápido en color (He y Sun). En cada ventana de la imagen
+         * Afinado (0.9.6): filtro guiado rápido en color (He y Sun). En cada ventana de la imagen
          * reducida se ajusta la máscara como una función lineal del color (m ≈ a·color + b); a y b se promedian y en
          * la pasada final se aplican al color de cada píxel de la salida, a su resolución entera. Así el borde sigue
          * al de la imagen (pelo, dedos) y no a los cuadros de la máscara de 256x144.

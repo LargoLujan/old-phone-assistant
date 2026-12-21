@@ -170,7 +170,7 @@ class Sesion:
             raise RuntimeError(f"adb forward falló: {r.stderr.strip() or r.stdout.strip()}")
         self.puerto = int(r.stdout.strip())
         camara = [f"camera_id={a.id}"] if a.id is not None else [f"camera_facing={a.camara}"]
-        # OJO (comprobado el 6-12-2026 en este Note 10+, Android 12): si la línea de órdenes de
+        # OJO (comprobado en un Note 10+ con Android 12): si la línea de órdenes de
         # app_process pasa de ~256 caracteres, el codificador de Samsung se cae
         # (ACodec::reconfigEncoder4OtherApps → «stack corruption detected»). Con 254 va, con 270 no.
         # Por eso solo se pasan las opciones que no son el valor por defecto, y se vigila la longitud.

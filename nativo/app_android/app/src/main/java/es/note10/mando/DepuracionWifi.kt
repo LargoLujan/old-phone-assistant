@@ -15,9 +15,9 @@ import android.provider.Settings
 import android.util.Log
 
 /**
- * 1.0.3 (21-12-2026): reconexión con el portátil sin cable tras reiniciar el móvil.
+ * 1.0.3: reconexión con el portátil sin cable tras reiniciar el móvil.
  *
- * El puerto USB-C del Note está roto. La depuración por WiFi de siempre (puerto 5555, la que usan el asistente y el
+ * Pensado para un móvil con el puerto USB-C roto. La depuración por WiFi de siempre (puerto 5555, la que usan el asistente y el
  * puente) se apaga cada vez que el móvil se reinicia, y sin cable no se podía volver a abrir. Al arrancar el móvil
  * (tras desbloquearlo la primera vez), la app enciende la «Depuración inalámbrica» de Android; el puente del portátil
  * la ve en la red, se conecta (el portátil ya es de confianza: sin código) y vuelve a abrir el 5555.
@@ -25,7 +25,7 @@ import android.util.Log
  * Necesita el permiso WRITE_SECURE_SETTINGS, que solo se da por adb (`pm grant`), una vez; sin él no hace nada.
  * Solo toca el ajuste «adb_wifi_enabled».
  *
- * 1.0.4, tras el primer reinicio de verdad (21-12, registro del móvil): al arrancar sin WiFi todavía, Android la apaga
+ * 1.0.4, tras probar un reinicio de verdad (según el registro del móvil): al arrancar sin WiFi todavía, Android la apaga
  * («Not connected to any wireless network»); en una red que no es de confianza, al encenderla Android pregunta en la
  * pantalla y la deja apagada hasta que se pulse «Permitir» (entonces la enciende él). Y Samsung retrasó 11 min el
  * reintento programado. Así que ahora todo va en una sola tarea, que no toca nada si ya está encendida y, si no, la

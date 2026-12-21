@@ -17,7 +17,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Paso 1 del 3D (0.9.7, 8-12-2026; orden aprobado: primero esto, medido en el Note, y luego la cabaña
+ * Paso 1 del 3D (0.9.7; primero esto, medido en el Note, y luego la cabaña
  * realista): una habitación sencilla alrededor de la persona y una cámara virtual que le sigue.
  *
  * Cómo está hecho, pensado para que la cabaña de verdad (modelada e iluminada una vez en Blender) solo cambie la malla

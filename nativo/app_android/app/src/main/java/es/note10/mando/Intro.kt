@@ -258,7 +258,7 @@ fun PantallaCarga(alEntrar: () -> Unit) {
         Paso(S.pasoModelos.t, when (modelos) { null -> EstadoPaso.EN_CURSO; true -> EstadoPaso.OK; false -> EstadoPaso.AVISO },
             when (modelos) { null -> S.comprobando.t; true -> S.modelosListos.t; false -> S.modelosFaltan.t }),
     )
-    // Sin prisa (8-12: «que se tome su tiempo aunque ya esté cargado»): cada paso enseña su resultado de verdad,
+    // Sin prisa (aunque ya esté todo cargado): cada paso enseña su resultado de verdad,
     // pero no antes de su turno (0,8 s el primero y 0,55 s más cada uno). Mientras, sale «en curso» con su texto.
     val enCurso = listOf(S.buscandoPuente.t, S.comprobando.t, S.leyendo.t, S.comprobando.t, S.comprobando.t)
     val vistos = pasos.mapIndexed { i, p ->

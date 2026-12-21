@@ -1,4 +1,4 @@
-# Descarga y verifica (hash oficial) lo aprobado el 7-12-2026 («Sí, descarga todo»).
+# Descarga y verifica (hash oficial) lo que necesita el proyecto.
 # Cada archivo va a su propia carpeta vacía en descargas\<nombre>\. Registro en descargas.log.
 import hashlib, json, os, re, sys, time, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path

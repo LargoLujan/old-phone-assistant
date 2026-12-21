@@ -41,7 +41,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 /**
- * Webcam hecha por la propia app (fase 4, paso 1, 8-12-2026). Hasta ahora la imagen de la webcam la sacaba el
+ * Webcam hecha por la propia app (fase 4, paso 1). Hasta ahora la imagen de la webcam la sacaba el
  * servidor de scrcpy que arranca el asistente por adb; para poder poner fondos (desenfoque, imagen, vídeo, Pirineo)
  * la cámara tiene que ser de la app. Aquí solo se manda la imagen tal cual, en el MISMO formato que scrcpy 5.0.1,
  * para que el portátil solo tenga que cambiar de enchufe:
@@ -92,7 +92,7 @@ object WebcamApp {
      * persona (no sale nada de la cámara). [captura]: tamaño de la grabación en % de la salida (100-150; 0 = el de
      * siempre, salvo con la sala, que graba al 150 % para acercarse sin perder detalle); para comparar en igualdad,
      * el fondo liso puede grabar igual que la sala.
-     * 9-12, efectos de estudio: fondo «reflex» (desenfoque en disco con las luces como círculos, sin que la persona
+     * Efectos de estudio: fondo «reflex» (desenfoque en disco con las luces como círculos, sin que la persona
      * tiña el fondo); [encuadre] (encuadre=1: la imagen sigue a la persona con zoom; graba al 150 % si no se pide
      * otra cosa); [luz] (luz=0-100: luz de relleno en la cara); [ruido] (ruido=1: menos ruido, en la cámara y entre
      * cuadros); [cara] (cara=1: la cámara mide la luz y el color en la cara); [prueba] (prueba=1: persona de mentira
@@ -458,7 +458,7 @@ class WebcamService : Service() {
         /** En el hilo de la cámara de la vista previa: primero la cierra ella (si la tenía) y luego se abre aquí. */
         private fun abrirCamara(man: CameraManager, id: String, car: CameraCharacteristics, destino: Surface, fps: Range<Int>?) {
             val listo = CountDownLatch(1)
-            // 9-12: «cara» = que la cámara mida la luz y el color en la cara (modo de escena «prioridad a la cara», con
+            // «cara» = que la cámara mida la luz y el color en la cara (modo de escena «prioridad a la cara», con
             // su propio detector de caras); «ruido» = la reducción de ruido de más calidad de la cámara. Solo si la
             // lente los tiene (las dos del Note, sí).
             val escenas = car.get(CameraCharacteristics.CONTROL_AVAILABLE_SCENE_MODES)?.toSet() ?: emptySet()

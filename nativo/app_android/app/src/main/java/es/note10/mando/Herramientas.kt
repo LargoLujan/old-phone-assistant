@@ -65,7 +65,7 @@ import kotlinx.coroutines.delay
 import java.util.Locale
 
 /*
- * Herramientas del PC (0.8.0, con el puente 1.6.0; elegidas el 8-12-2026):
+ * Herramientas del PC (0.8.0, con el puente 1.6.0):
  *  - la salida de audio (altavoces, cascos...) con un botón más en Música y volumen;
  *  - Bloquear el PC (dos toques), Silenciar el micrófono y Presentar, en una fila al pie de ese panel;
  *  - los proyectos recientes de VS Code al tocar su icono.

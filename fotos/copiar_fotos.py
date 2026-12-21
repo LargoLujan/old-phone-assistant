@@ -30,7 +30,7 @@ CARPETA = Path(__file__).resolve().parent
 ADB = CARPETA.parent / "scrcpy-win64-v5.0.1" / "adb.exe"
 REGISTRO = CARPETA / "copiar_fotos.txt"
 INVENTARIO = CARPETA / "inventario.json"
-# 9-12-2026: en otro PC (el paquete de instalación lo trae puesto) la copia sola de fotos está apagada: sin la lista
+# En otro PC (el paquete de instalación lo trae puesto) la copia sola de fotos está apagada: sin la lista
 # de lo ya copiado copiaría la galería entera al Escritorio de ese PC. Borrar este fichero la enciende.
 APAGADA = CARPETA / "copia_apagada.txt"
 SIN_VENTANA = 0x08000000

@@ -7,7 +7,7 @@
 #include "MediaStream.h"
 #include "MediaSource.h"
 
-// 9-12-2026: 4K is offered only if C:\ProgramData\Note10Cam\ajustes.txt says 4k=1 (the laptop bridge writes it
+// 4K is offered only if C:\ProgramData\Note10Cam\ajustes.txt says 4k=1 (the laptop bridge writes it
 // from the switch in the phone app). Read each time Windows creates the source (when an app opens the camera and
 // no other app has it). No file or unreadable = no 4K: at 4K the phone heats up and slows down after ~13 min.
 static bool Offer4K()
@@ -38,7 +38,7 @@ HRESULT MediaStream::Initialize(IMFMediaSource* source, int index)
 
 	// Note 10+: the phone camera gives up to 4K30. NV12 first (what most apps prefer), 16:9 sizes.
 	// 60 fps types at the end (the phone's high-speed mode: 1080p front, 720p rear), so the default stays 1080p30.
-	// (Checked 7-12-2026: above 4K the phone's encoders fail, H.264 and HEVC, so no 12/16 MP types.)
+	// (Checked on the test phone: above 4K the phone's encoders fail, H.264 and HEVC, so no 12/16 MP types.)
 	struct VideoMode { UINT width; UINT height; const GUID* subtype; UINT fps; };
 	static const VideoMode modes[] =
 	{

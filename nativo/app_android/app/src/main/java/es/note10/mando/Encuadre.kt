@@ -5,7 +5,7 @@ import kotlin.math.abs
 import kotlin.math.exp
 
 /**
- * Encuadre automático y dónde está la cara (9-12-2026, se pidió: «que la imagen te siga»). Solo números, sin
+ * Encuadre automático y dónde está la cara (la imagen sigue a la persona). Solo números, sin
  * nada de OpenGL: con cada máscara de la persona (256x144) se mira dónde está, dónde tiene la cabeza y lo ancha que
  * sale, y de ahí el recorte de la imagen entera que se enseña (centro y zoom), que se mueve suave hacia su objetivo
  * en cada cuadro.

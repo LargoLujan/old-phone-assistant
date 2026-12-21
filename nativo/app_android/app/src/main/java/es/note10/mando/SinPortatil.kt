@@ -46,7 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Lo que se ve en una sección que necesita el portátil cuando no hay enlace. (La sección PC se quitó el 8-12.) */
+/** Lo que se ve en una sección que necesita el portátil cuando no hay enlace. */
 @Composable
 fun SinPortatil() {
     Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {

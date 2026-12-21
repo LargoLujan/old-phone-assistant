@@ -26,10 +26,10 @@ import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
 
 /*
- * Lo común de la transcripción, sacado de la medición del 7-12-2026 (Medicion.kt, prueba «escucha») para que la
+ * Lo común de la transcripción, sacado de la medición (Medicion.kt, prueba «escucha») para que la
  * app y la medición usen exactamente el mismo código: modelos, el directo (Oido), el refinado con Parakeet y las
  * huellas de voz, el idioma, juntar frases cortas y la lectura del audio que manda el portátil.
- * Valores elegidos con YouTube el 7-12 (ver LEEME, «Fase 3»): silencio 1 s, juntar hasta 3 s, relleno 2 s.
+ * Valores elegidos con vídeos de YouTube: silencio 1 s, juntar hasta 3 s, relleno 2 s.
  */
 object Voz {
     const val SR = 16000
@@ -111,7 +111,7 @@ object Voz {
             "al", "lo", "como", "más", "pero", "sus", "le", "ya", "este", "sí", "porque", "esta", "entre", "cuando", "muy", "sin",
             "sobre", "también", "me", "hasta", "hay", "donde", "desde", "todo", "nos", "es", "son", "qué", "yo", "tú", "tu", "ti",
             "te", "mi", "pero", "puedes", "puede", "hacer", "pregunta", "preguntes", "país", "está", "estoy", "vamos", "bueno", "eso",
-            // las de clase («perdona, no te he entendido»; el 8-12 empataba con el «he» inglés)
+            // las de una conversación («perdona, no te he entendido»; empataba con el «he» inglés)
             "perdona", "perdón", "bien", "vale", "gracias", "entendido", "entiendo", "repetir", "repite", "otra", "vez", "cómo",
             "dices", "significa", "quiere", "decir", "creo", "pues", "entonces", "ahora", "sé", "tengo", "tienes", "hemos")
         val en = setOf("the", "of", "and", "to", "in", "is", "you", "that", "it", "he", "was", "for", "on", "are", "as", "with",
@@ -169,9 +169,9 @@ class Frase(val inicio: Long, val muestras: FloatArray, val directo: String, val
             val fin: Long = inicio + muestras.size, val lado: Int = Lados.NADIE)
 
 /**
- * Quién habla, por canales (desde la 0.3.0, 8-12-2026). El portátil manda dos canales: el micrófono, que es siempre
+ * Quién habla, por canales (desde la 0.3.0). El portátil manda dos canales: el micrófono, que es siempre
  * El usuario («Yo»), y el resto (el navegador, Teams o todo el sonido). Por cada ventana de 512 muestras (32 ms) se mira
- * qué canal suena por encima de su propio ruido de fondo; si suenan los dos (el eco del profesor por los altavoces
+ * qué canal suena por encima de su propio ruido de fondo; si suenan los dos (el eco de la otra persona por los altavoces
  * entra en el micro, pero más bajo), manda el más fuerte. Cada frase de Silero se parte donde cambia el canal que
  * manda: así «How was your weekend?» / «Good.» salen como dos frases aunque no haya 1 s de silencio entre ellas.
  */
@@ -365,7 +365,7 @@ class Oido(private val rec: OnlineRecognizer, private val vad: Vad, private val 
 }
 
 /**
- * Parakeet pierde frases muy cortas (visto el 7-12 con YouTube): se juntan las seguidas hasta minParakeet segundos,
+ * Parakeet pierde frases muy cortas (visto con vídeos de YouTube): se juntan las seguidas hasta minParakeet segundos,
  * con 0,2 s de silencio entre ellas. Si pasa 1,5 s sin voz, va lo que haya.
  */
 class Juntador(private val minParakeet: Float, private val salida: (Frase) -> Unit) {

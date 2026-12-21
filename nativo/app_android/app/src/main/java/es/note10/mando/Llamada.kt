@@ -48,7 +48,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 
 /**
- * «Modo llamada» (1.0.0, 9-12-2026): para las videollamadas con el Note de webcam y la lente delantera.
+ * «Modo llamada» (1.0.0): para las videollamadas con el Note de webcam y la lente delantera.
  * - Junto a la lente, la ventana de la llamada de Teams en pequeño (retorno.py en el portátil): se mira a quien habla
  *   casi mirando a cámara.
  * - Al lado, la chuleta (chuleta.txt en el PC; «Editar en el PC» la abre en el Bloc de notas).

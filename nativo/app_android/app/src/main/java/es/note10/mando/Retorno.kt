@@ -15,7 +15,7 @@ import java.io.DataInputStream
 import java.io.IOException
 
 /**
- * Retorno de la llamada (1.0.0, 9-12-2026): la ventana de Teams del portátil, en pequeño, en el «Modo llamada», para
+ * Retorno de la llamada (1.0.0): la ventana de Teams del portátil, en pequeño, en el «Modo llamada», para
  * ver a quien habla justo debajo de la lente. El portátil (retorno.py, que arranca el puente con «retorno empezar»)
  * copia la ventana, la codifica en H.264 y la manda por adb a este enchufe; aquí solo se decodifica con MediaCodec
  * directamente a la superficie de la pantalla (sin copias ni CPU).

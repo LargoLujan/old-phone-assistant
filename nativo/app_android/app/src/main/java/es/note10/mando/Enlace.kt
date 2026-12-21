@@ -26,7 +26,7 @@ import javax.crypto.Mac
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * El enlace con el puente del portátil (nativo/puente_portatil/puente.exe), 7-12-2026.
+ * El enlace con el puente del portátil (nativo/puente_portatil/puente.exe).
  *
  * La app abre un socket local («note10mando_control») y el portátil llega a él por adb:
  *   adb forward tcp:28651 localabstract:note10mando_control

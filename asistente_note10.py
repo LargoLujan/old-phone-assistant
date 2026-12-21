@@ -55,7 +55,7 @@ CONGELAR_TRAS = 0.8      # s sin cuadros del móvil antes de enseñar la imagen 
 FOTOS_ESTABLE = 20       # s de conexión estable antes de buscar fotos nuevas
 FOTOS_CADA = 15 * 60     # no se vuelven a buscar si la última búsqueda buena fue hace menos
 
-# Lentes del Note 10+ y los tamaños de vídeo que sirven (de `webcam_note.py --listar`, 7-12-2026). Por encima
+# Lentes del Note 10+ y los tamaños de vídeo que sirven (de `webcam_note.py --listar`). Por encima
 # de 4K el móvil los anuncia (12 MP la principal, 16 MP el gran angular) pero sus codificadores H.264 y HEVC
 # fallan: el máximo real es 3840x2160 a 30 fps en las tres.
 # «sensor»: cómo está montado el sensor de cada cámara (android.sensor.orientation, de dumpsys media.camera).
@@ -93,14 +93,14 @@ BAJAR_FPS, SUBIR_FPS, SUBIR_TRAS = 12, 26, 45
 def giro_imagen(lente: str, rotacion: int) -> int:
     """Grados (en el sentido del reloj) que hay que girar la imagen de la lente para que salga derecha, según
     cómo esté el móvil. Fórmula de Android (CaptureRequest.JPEG_ORIENTATION): trasera = sensor + giro del
-    móvil, delantera = sensor - giro. Comprobado el 7-12-2026 con la principal en vertical (90) y apaisada con
+    móvil, delantera = sensor - giro. Comprobado con la principal en vertical (90) y apaisada con
     ROTATION_90 (0; con el signo al revés salía boca abajo)."""
     datos = LENTES.get(lente, LENTES["back"])
     g = ROTACION_GRADOS.get(rotacion, 0)
     return (datos["sensor"] - g) % 360 if datos["frontal"] else (datos["sensor"] + g) % 360
 
 
-# Modo rápido (cámara de alta velocidad, medido el 7-12-2026): el móvil graba a 120 fps y codifica 60.
+# Modo rápido (cámara de alta velocidad, medido en el Note 10+): el móvil graba a 120 fps y codifica 60.
 # Trasera principal solo a 1280x720 (o 960x540); delantera hasta 1920x1080. El gran angular no tiene.
 # Con poca luz sale bastante más oscuro (exposición de 1/120 s como mucho).
 RAPIDA = {"back": [(1280, 720), (960, 540)], "front": [(1920, 1080), (1280, 720)]}
@@ -367,11 +367,11 @@ class Webcam:
             return cw, ch, False, 3
         cw, ch, rapida = elegir_modo(lente, ancho, alto, fps, bool(self.ajustes["fps60"]), vertical)
         # en vertical el móvil solo codifica la franja que se usa (antes, el 4K entero a 50 Mbit/s: la WiFi no
-        # podía y caía a 12 fps, 7-12-2026 12:18)
+        # podía y caía a 12 fps)
         bitrate = (bitrate_vertical(*franja_vertical(cw, ch, ancho, alto)[:2]) if vertical
                    else bitrate_para(cw, ch, rapida))
         if self.por_wifi:
-            # la WiFi de casa llega floja al Note (−79 dBm el 7-12): con 16 Mbit/s en 1080p había bajones de
+            # la WiFi de casa llega floja al Note (−79 dBm en las pruebas): con 16 Mbit/s en 1080p había bajones de
             # vez en cuando y cada cambio de nivel cuesta ~2 s de imagen congelada. 10 en 1080p se ve igual de bien
             tope = 12 if vertical else 16 if rapida else 20 if cw * ch > 2_100_000 else 10
             bitrate = min(bitrate, tope)
@@ -510,7 +510,7 @@ class Webcam:
         self.modo = (f"{LENTES[lente]['nombre']} a {cw}x{ch}, {60 if rapida else 30} fps"
                      + (", en vertical (recortada)" if vertical else "")
                      + (", calidad rebajada porque la WiFi va floja" if self.nivel else ""))
-        # Tras un corte el servidor de scrcpy puede seguir vivo en el móvil (el 7-12 quedó uno de las 01:45).
+        # Tras un corte el servidor de scrcpy puede seguir vivo en el móvil (se ha visto uno vivo horas después).
         # Se paran los servidores, no su «CleanUp», que así devuelve los ajustes del móvil a como estaban.
         # El [c] evita que pkill se mate a sí mismo (su propia orden también contiene el texto).
         try:
@@ -617,7 +617,7 @@ class Asistente:
         ahora = time.monotonic()
         if self.movil != "conectado" and self.desconectado_desde is not None:
             # tras ciertos cortes ADB se queda atascado y no vuelve a ver el móvil aunque esté enchufado
-            # (visto el 7-12-2026): a los 15 s y al minuto se reinicia su servidor
+            # (visto en las pruebas): a los 15 s y al minuto se reinicia su servidor
             fuera = ahora - self.desconectado_desde
             if (self._reinicios_adb == 0 and fuera > 15) or (self._reinicios_adb == 1 and fuera > 60):
                 self._reinicios_adb += 1

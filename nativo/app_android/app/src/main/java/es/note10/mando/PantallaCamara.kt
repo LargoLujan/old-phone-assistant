@@ -51,8 +51,8 @@ import org.json.JSONObject
 /**
  * Sección Cámara: la webcam del Note en Windows. De momento la lleva el asistente del portátil (scrcpy); el
  * puente le pide el estado y los cambios a su página local, lo mismo que hacía la página «Webcam PC». Desde la 0.5.0,
- * con la vista previa de la cámara del móvil en lugar de «Fotos al Escritorio». Desde la 0.8.3, compacta (pedido
- * el 8-12): todo cabe sin desplazar y sin textos de explicación.
+ * con la vista previa de la cámara del móvil en lugar de «Fotos al Escritorio». Desde la 0.8.3, compacta:
+ * todo cabe sin desplazar y sin textos de explicación.
  */
 @Composable
 fun PantallaCamara(alVolver: () -> Unit) {
@@ -230,7 +230,7 @@ private fun Conmutador(texto: String, activo: Boolean, modifier: Modifier, habil
 }
 
 /**
- * El fondo (0.9.8, decisión del usuario del 9-12: solo el desenfoque; la imagen o vídeo de fondo y la sala 3D se
+ * El fondo (0.9.8: solo el desenfoque; la imagen o vídeo de fondo y la sala 3D se
  * descartan). «Ninguno»: la webcam la lleva el asistente, como siempre. «Desenfocar»: el puente del portátil (1.7.0)
  * la sirve desde la cámara de esta app, que recorta a la persona y desenfoca el fondo. Hace falta el puente en marcha:
  * con uno anterior (sin «fondo» en el mensaje), «Desenfocar» se ve apagado.
@@ -273,7 +273,7 @@ private fun Fondos(e: JSONObject, modifier: Modifier, alLlamada: () -> Unit) {
 }
 
 /**
- * Vista previa de la cámara (0.5.0; antes aquí estaba «Fotos al Escritorio», que el usuario pidió quitar el 8-12): lo que
+ * Vista previa de la cámara (0.5.0; antes aquí estaba «Fotos al Escritorio»): lo que
  * ve la lente que tenga elegida la webcam. Desde la 0.8.3 es el recuadro entero, sin título; el punto verde de
  * arriba a la derecha dice que la imagen es de ahora. El permiso de cámara se pide solo desde el botón de aquí.
  */

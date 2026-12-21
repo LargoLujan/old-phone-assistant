@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Recorte de la persona en el móvil (0.9.4, 8-12-2026): MediaPipe con el modelo «selfie» apaisado (256x144), en su
+ * Recorte de la persona en el móvil (0.9.4): MediaPipe con el modelo «selfie» apaisado (256x144), en su
  * propio hilo para no frenar el dibujo. El hilo de la GPU ([Lienzo]) deja una imagen pequeña en [entrada] cuando
  * [tomar] le deja, y recoge la máscara con [conMascara]. Si el recorte va lento se salta cuadros (la máscara de antes
  * sigue valiendo); si no se pudo crear, no llega ninguna y el fondo se queda entero desenfocado (no sale la
@@ -64,7 +64,7 @@ class Segmentador(ctx: Context, private val peso: Float = PESO) {
     /**
      * Solo con la CPU del móvil (XNNPACK). Con la GPU (Delegate.GPU) y máscaras de confianza, MediaPipe 0.10.35 se
      * crea bien pero al leer la primera máscara aborta en su código nativo («image_frame.cc:298 Invalid format:
-     * UNKNOWN», probado el 8-12-2026 a las 13:33): tumba la app entera y no se puede capturar, así que no se ofrece.
+     * UNKNOWN», probado en el Note): tumba la app entera y no se puede capturar, así que no se ofrece.
      * La máscara de categorías con la GPU no se probó.
      */
     private fun crear() {

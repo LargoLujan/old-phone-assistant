@@ -7,7 +7,7 @@ import java.util.Locale
 /**
  * Idioma de la app (0.4.0). Android 12 no trae el selector de idioma por app, así que va dentro: por defecto, el del
  * móvil si está en la lista; si no, español. De momento español e inglés; después francés, alemán, italiano,
- * portugués y catalán (plan_mando_v2.md, paso 5). Los textos nuevos ya pasan por aquí; los de antes se irán pasando.
+ * portugués y catalán. Los textos nuevos ya pasan por aquí; los de antes se irán pasando.
  */
 enum class Lengua(val codigo: String, val nombre: String) {
     ES("es", "Español"),

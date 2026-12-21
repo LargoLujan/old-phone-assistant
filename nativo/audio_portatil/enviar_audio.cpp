@@ -1,4 +1,4 @@
-// enviar_audio.cpp — manda audio del portátil al Note por el túnel de adb (fase 3 de plan_nativo.md, 7-12-2026).
+// enviar_audio.cpp — manda audio del portátil al Note por el túnel de adb.
 //
 //   enviar_audio.exe <puerto> sistema <segundos> [grabacion.wav]
 //       lo que suena en el portátil (WASAPI loopback del altavoz por defecto). Mientras dura, reproduce silencio
@@ -15,7 +15,7 @@
 //   enviar_audio.exe <puerto> conversacion [--resto sistema|proceso:<pid>|fichero:<wav>|ninguno]
 //                    [--micro defecto|id:<id del dispositivo>|fichero:<wav>|<nombre>|ninguno]
 //                    [--segundos N] [--grabar-yo yo.wav] [--grabar-todo todo.wav] [--evento-parar <nombre>]
-//       (versión 2, desde el 7-12) dos canales: el resto (un programa, o TODAS las salidas activas mezcladas) y
+//       (versión 2) dos canales: el resto (un programa, o TODAS las salidas activas mezcladas) y
 //       «yo» (el micrófono). Graba en el portátil si se le pide, aunque se caiga el móvil. Puerto 0 = solo grabar.
 //   enviar_audio.exe micros
 //       los micrófonos del portátil («*» = el predeterminado).
@@ -467,7 +467,7 @@ static int modoProceso(Cola& cola, Wav* wav, DWORD pid, double segundos) {
 }
 
 // Todas las salidas activas (altavoces, cascos, USB...), no solo la predeterminada: un programa puede sonar por
-// otra (el 7-12 Edge no salía por la predeterminada). Una línea por sesión; al final, la salida.
+// otra (en las pruebas, Edge no salía por la predeterminada). Una línea por sesión; al final, la salida.
 static int modoSesiones() {
     HRESULT hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED); COMPROBAR(hr, "CoInitializeEx");
     IMMDeviceEnumerator* en = nullptr; IMMDeviceCollection* salidas = nullptr;
@@ -515,7 +515,7 @@ static int modoSesiones() {
     return 0;
 }
 
-// ================================================================== modo conversación (versión 2, 7-12-2026)
+// ================================================================== modo conversación (versión 2)
 // Dos canales a 16 kHz sobre una línea de tiempo común (el reloj QPC): canal 0 = «el resto» (un programa, o todas
 // las salidas activas mezcladas) y canal 1 = «yo» (el micrófono del portátil). El móvil decide quién habla por la
 // energía de cada canal. Además graba en el portátil si se le pide: --grabar-yo (solo el micro) y --grabar-todo

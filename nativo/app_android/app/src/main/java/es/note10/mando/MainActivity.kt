@@ -49,7 +49,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 
 /**
- * La app del mando (fase 2 de plan_nativo.md, desde el 7-12-2026): menú de consola con Cámara y Transcripción,
+ * La app del mando: menú de consola con Cámara y Transcripción,
  * las apps del PC, la música y el volumen; Ajustes en la rueda de la barra. Habla con el portátil por el enlace (Enlace.kt) mientras está a la vista, con la pantalla encendida.
  */
 class MainActivity : ComponentActivity() {
@@ -100,7 +100,7 @@ class MainActivity : ComponentActivity() {
     private fun mirarPrueba(i: Intent?) {
         if (i == null || !TranscripcionService.depurable(this)) return
         // --ez prueba_grabar true|false: grabar y guardar solo (o nada de eso), solo en memoria y solo para esa prueba:
-        // al acabar vuelven los ajustes guardados del usuario. (Hasta el 8-12, «false» recargaba sus ajustes, y si él
+        // al acabar vuelven los ajustes guardados del usuario. (Antes, «false» recargaba sus ajustes, y si él
         // tenía «Guardar la conversación» encendido, la prueba grababa igual.)
         if (i.hasExtra("prueba_grabar")) i.getBooleanExtra("prueba_grabar", false).let {
             Transcripcion.grabarYo.value = it; Transcripcion.grabarTodo.value = it; Transcripcion.guardarSolo.value = it

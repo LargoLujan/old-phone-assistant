@@ -1,4 +1,4 @@
-// monitor.h: el «Monitor del PC» del mando del Note (puente 1.4.0, 8-12-2026). Uso personal.
+// monitor.h: el «Monitor del PC» del mando del Note (puente 1.4.0).
 //
 // Lo incluye puente.cpp después de definir u8(), jsonTexto() y recortar(). Todo se lee SIN administrador:
 //   - ficha (una vez al abrir la pantalla): nombre, fabricante y modelo (BIOS, en el registro), procesador, núcleos e

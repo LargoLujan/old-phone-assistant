@@ -47,7 +47,7 @@ struct Note10Header
 	volatile uint32_t frameStride;
 	volatile uint64_t frameSeq;
 	volatile uint64_t frameCount;
-	volatile uint32_t wantFps;      // offset 80 (added 7-12-2026): frame rate the app asked for; 0 = old DLL = 30
+	volatile uint32_t wantFps;      // offset 80 (added later): frame rate the app asked for; 0 = old DLL = 30
 	uint32_t reserved;
 };
 #pragma pack(pop)

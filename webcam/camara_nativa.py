@@ -105,7 +105,7 @@ class CamaraNativa:
         b = self._buf
         ancho, alto, formato, en_marcha = struct.unpack_from("<IIII", b, 8)
         tick_consumidor, cuadros_consumidos = struct.unpack_from("<QQ", b, 24)
-        fps = struct.unpack_from("<I", b, 80)[0] or 30  # la fuente de antes del 7-12-2026 no lo escribe
+        fps = struct.unpack_from("<I", b, 80)[0] or 30  # las fuentes antiguas no lo escriben
         return {
             "ancho": ancho, "alto": alto, "fps": fps,
             "formato": "nv12" if formato == NV12 else "bgra" if formato == RGB32 else None,
@@ -216,7 +216,7 @@ class CamaraNativa:
             return True
         # El Note manda rango completo (negro = 0) aunque lo marque como limitado (negro = 16), y Windows
         # da por hecho el limitado en NV12: sin convertir, las sombras se van a negro y las luces se queman
-        # (medido el 7-12-2026: escena oscura con el 99 % de los píxeles entre 0 y 2).
+        # (medido: escena oscura con el 99 % de los píxeles entre 0 y 2).
         reduce = ancho < frame.width or alto < frame.height
         convertido = self._reformador.reformat(
             frame, width=ancho, height=alto, format=p["formato"],

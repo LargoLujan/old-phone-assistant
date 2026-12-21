@@ -29,7 +29,7 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.12.4")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
-    // Recorte de la persona para los fondos de la webcam (aprobado el 8-12-2026). La 0.10.35 y no la 1.3.0,
+    // Recorte de la persona para los fondos de la webcam. La 0.10.35 y no la 1.3.0,
     // que arrastra un motor de modelos de lenguaje (litertlm, ~20 MB) que aquí no hace falta.
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
 }

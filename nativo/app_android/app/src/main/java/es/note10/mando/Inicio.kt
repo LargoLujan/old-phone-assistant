@@ -161,7 +161,7 @@ fun BarraSuperior(extra: @Composable () -> Unit = {}, alTocarPortatil: ((Transfo
 }
 
 /**
- * Mantener activo (0.7.0, con el puente 1.5.0; 8-12-2026): para que el portátil, quieto mientras se trabaja en otro equipo,
+ * Mantener activo (0.7.0, con el puente 1.5.0): para que el portátil, quieto mientras se trabaja en otro equipo,
  * no se bloquee ni se suspenda. Encendido, el puente mueve el ratón 1 px y lo devuelve cuando el portátil
  * lleva 50 s sin uso. Está en la barra de arriba para verlo desde todas las pantallas; tocarlo lo enciende o lo apaga.
  * El estado lo lleva el puente (empieza apagado y no se guarda); aquí solo se adelanta el cambio hasta que llega.
@@ -335,7 +335,7 @@ private fun Monograma(alTocar: (TransformOrigin) -> Unit) {
 /**
  * El menú (0.4.0): arriba dos tarjetas de cristal (Cámara y Transcripción) que se inclinan con el giroscopio y al
  * pulsarlas; debajo, las apps del PC; a la derecha, la música, el volumen y el modo de energía. PC salió del menú
- * (sus cosas ya están aquí) y Ajustes es la rueda de la barra (8-12).
+ * (sus cosas ya están aquí) y Ajustes es la rueda de la barra.
  */
 @Composable
 fun Inicio(alAbrir: (Seccion, TransformOrigin) -> Unit) {
@@ -431,7 +431,7 @@ private fun Ficha(s: Seccion, indice: Int, entrada: Boolean, modifier: Modifier,
     val (estado, enVivo) = estadoSeccion(s)
     val forma = RoundedCornerShape(22.dp)
     // Dos capas: fuera, plana, la entrada y la sombra de color (plana se guarda en caché); dentro, la tarjeta que se
-    // inclina, pintada plana en su propia capa (abajo, Offscreen). Medido el 8-12: sin esa capa, los recortes
+    // inclina, pintada plana en su propia capa (abajo, Offscreen). Medido en el Note: sin esa capa, los recortes
     // redondeados en perspectiva costaban ~35 ms por fotograma y el menú iba a 26 fps; con ella, a 60.
     Box(
         modifier
@@ -538,7 +538,7 @@ private fun DrawScope.dibujarCristalLente(gx: Float, gy: Float) {
 }
 
 /**
- * La imagen de verdad de la cámara del móvil dentro de la lente de la tarjeta (8-12): la lente que tenga elegida
+ * La imagen de verdad de la cámara del móvil dentro de la lente de la tarjeta: la lente que tenga elegida
  * la webcam, translúcida y con el reflejo encima. Solo con permiso, sin transcribir y si se ha tocado la pantalla en
  * los últimos 2 min (en el soporte no se queda la cámara encendida horas). Lo demás lo vigila VistaPrevia.
  */
@@ -683,7 +683,7 @@ fun PanelCristal(titulo: String, modifier: Modifier, derecha: @Composable () -> 
 }
 
 /**
- * Abrir en el portátil las apps de apps.txt: solo los iconos, juntos (8-12: «se sabe qué son»). De vez en
+ * Abrir en el portátil las apps de apps.txt: solo los iconos, juntos (se reconocen sin texto). De vez en
  * cuando uno hace algo (un brillo que lo cruza, un pequeño salto, un anillo de luz o un meneo) para darle vida; el
  * avance se lee solo al dibujar, así que no recompone la rejilla en cada fotograma.
  */

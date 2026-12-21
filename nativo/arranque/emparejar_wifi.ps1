@@ -1,6 +1,6 @@
 ﻿# Vincula el móvil con el portátil por «Depuración inalámbrica» (Android 11+), SIN cable, y vuelve a abrir la
 # depuración por WiFi de siempre (puerto 5555) para que el asistente y el puente se conecten como antes.
-# Hecho el 21-12-2026 para un móvil con el USB-C roto. Desde el puente 1.9.0 vale para cualquier Android con la app:
+# Pensado para un móvil con el USB-C roto. Desde el puente 1.9.0 vale para cualquier Android con la app:
 # el móvil es el de movil.txt (el que adoptó el puente) o, si aún no hay, el que tenga la app; al acabar queda adoptado.
 #
 # Antes de lanzarlo, en el móvil: Ajustes › Opciones de desarrollador › Depuración inalámbrica › activar (y
@@ -45,7 +45,7 @@ function EsElNote([string]$serie) {
 
 Apuntar '--- Vinculación por WiFi sin cable ---'
 
-# 0) Lo normal: el portátil ya es de confianza para el móvil (se vio el 21-12: conectó sin código, por la clave
+# 0) Lo normal: el portátil ya es de confianza para el móvil (así pasó en las pruebas: conectó sin código, por la clave
 #    que el móvil ya tenía aceptada). Basta con «Depuración inalámbrica» activada en el móvil.
 #    adb guarda un rato los anuncios viejos (el puerto cambia cada vez que se enciende): se prueban todos los del móvil.
 function ConectarAnunciada {

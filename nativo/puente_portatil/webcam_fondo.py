@@ -1,4 +1,4 @@
-"""webcam_fondo.py: la webcam «Note 10+» de Windows con el fondo desenfocado, para el día a día (9-12-2026).
+"""webcam_fondo.py: la webcam «Note 10+» de Windows con el fondo desenfocado, para el día a día.
 
 Lo arranca el puente (puente.exe 1.7.0) cuando en la app se elige «Desenfocar» en Fondo, y lo para cuando se elige
 «Ninguno» o al pararse el puente. Con «Ninguno» todo sigue como siempre: la webcam la lleva el asistente (scrcpy).
@@ -8,14 +8,14 @@ Mientras corre:
 - tiene abierta su propia sesión de la cámara nativa: la cámara «Note 10+» sigue estando en Windows;
 - cuando una aplicación de Windows abre la cámara, pide la imagen al servicio de la app del móvil (WebcamApp, con
   fondo=desenfocar): el móvil gira, recorta a la persona, desenfoca el fondo y codifica; el portátil solo decodifica
-  en su gráfica y copia (como pruebas_mando/webcam_app.py, sin las mediciones);
+  en su gráfica y copia;
 - la lente, el giro y el espejo son los del asistente (los de la sección Cámara de la app); si cambian mientras se
   usa, se rehace la conexión con el móvil;
 - con fondo, el móvil hace como mucho 1080p: si Windows pide 4K, el portátil lo amplía (con 4K y fondo el móvil se
-  calentaba y bajaba de ritmo a los ~13 min, medido el 8-12);
+  calentaba y bajaba de ritmo a los ~13 min, medido en el Note);
 - al terminar, si la webcam estaba puesta, se la devuelve al asistente (sin fondo).
 
-Desde la 1.1.0 (puente 1.8.0, 9-12-2026) también lleva los efectos, que calcula el móvil: fondo de réflex, encuadre
+Desde la 1.1.0 (puente 1.8.0) también lleva los efectos, que calcula el móvil: fondo de réflex, encuadre
 automático, luz de relleno, exposición por la cara y menos ruido. Los lee de fondo.txt (primera línea, el fondo;
 debajo, encuadre=1, luz=60...) y, si cambian mientras se usa, rehace la conexión con el móvil.
 
@@ -40,7 +40,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-# 1.1.1 (9-12-2026): la raíz es la del paquete (dos carpetas por encima de este fichero), en cualquier PC
+# 1.1.1: la raíz es la del paquete (dos carpetas por encima de este fichero), en cualquier PC
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ / "webcam"))
 

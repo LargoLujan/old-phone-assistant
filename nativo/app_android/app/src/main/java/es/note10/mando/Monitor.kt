@@ -61,7 +61,7 @@ import kotlin.math.min
 import kotlin.math.sin
 
 /**
- * Monitor del PC (0.5.0, puente 1.4.0): al tocar el nombre del portátil en la barra (8-12). El puente manda la
+ * Monitor del PC (0.5.0, puente 1.4.0): al tocar el nombre del portátil en la barra. El puente manda la
  * ficha del equipo una vez y una muestra cada segundo, solo mientras esta pantalla está abierta y a la vista
  * («monitor empezar» / «monitor parar»). Aquí se guarda el último minuto para las gráficas.
  */

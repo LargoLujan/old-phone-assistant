@@ -1,4 +1,4 @@
-// puente.cpp - el puente del portátil para la app «Old Phone Assistant» (antes «Note 10+ Mando», 7-12-2026).
+// puente.cpp - el puente del portátil para la app «Old Phone Assistant» (antes «Note 10+ Mando»).
 //
 // Se conecta a la app del móvil por el cable (o la depuración por WiFi), siempre a través de adb:
 //   adb -s <serie> forward tcp:28651 localabstract:note10mando_control
@@ -22,22 +22,22 @@
 // navegador|teams|sistema». El puente pone el túnel (adb forward tcp:28650) y arranca enviar_audio.exe. Solo uno a
 // la vez, y muere con el puente.
 //
-// Desde la 1.2.0 (8-12-2026) enviar_audio va en modo «conversacion»: dos canales, el resto (el programa elegido o
+// Desde la 1.2.0 enviar_audio va en modo «conversacion»: dos canales, el resto (el programa elegido o
 // todas las salidas) y el micrófono del portátil, que es siempre el usuario («Yo»). Qué micrófono se elige desde el
 // móvil («micro elegir microN|defecto|ninguno», sobre la lista que manda el puente) y se guarda aquí, en
 // micro.txt, por su id de Windows. Para parar, el puente da la orden por un evento con nombre (enviar_audio cierra
 // sus ficheros y termina) y solo si no termina lo mata.
 //
-// Grabación (1.2.0, cambio de criterio pedido el 7-12: hasta la 1.1.0 nunca se grababa): si el móvil
+// Grabación (1.2.0; hasta la 1.1.0 nunca se grababa): si el móvil
 // añade «grabar_yo» y/o «grabar_todo», enviar_audio guarda el micrófono y/o la mezcla en
 // %LOCALAPPDATA%\Note10Mando\grabaciones. La grabación no depende del móvil: sigue si se cae el enlace, hasta
 // «transcribir parar», «Parar la grabación» en la bandeja, parar el puente o 4 horas. Al terminar, el móvil manda
 // la transcripción y el puente la guarda con su audio (ver «guardar la transcripción en el PC» y la bandeja).
 
-// Desde la 1.3.0 (8-12-2026): la red del PC (WiFi con sus rayas o cable) y el modo de energía de Windows
+// Desde la 1.3.0: la red del PC (WiFi con sus rayas o cable) y el modo de energía de Windows
 // («energia eficiencia|equilibrado|rendimiento», una lista cerrada; el móvil nunca manda GUID).
 //
-// Desde la 1.4.0 (8-12-2026): el Monitor del PC (monitor.h). «monitor empezar» manda la ficha del equipo y después
+// Desde la 1.4.0: el Monitor del PC (monitor.h). «monitor empezar» manda la ficha del equipo y después
 // una muestra cada segundo (CPU, temperaturas, consumo, GPU, RAM, red, disco, batería y procesos) hasta «monitor
 // parar» o hasta que se cae el enlace. Solo lee: sin administrador y sin escribir nada en el PC.
 // También en la 1.4.0: «vista si|no». Mientras el móvil enseña la vista previa de su cámara, el puente pregunta al
@@ -45,14 +45,14 @@
 // abrir la cámara del móvil, y la vista previa tiene que soltarla antes. El estado de la cámara solo se manda al
 // móvil cuando cambia.
 //
-// Desde la 1.5.0 (8-12-2026): «activo si|no», mantener activo: que el portátil, quieto mientras se trabaja en otro
+// Desde la 1.5.0: «activo si|no», mantener activo: que el portátil, quieto mientras se trabaja en otro
 // equipo, no se bloquee ni se suspenda. Encendido, si el portátil lleva 50 s sin ratón ni teclado, el puente mueve el
 // ratón 1 px y lo devuelve (el contador de inactividad de Windows vuelve a cero y el cursor se queda donde estaba;
-// probado el 8-12) y pide a Windows que no apague la pantalla. Apagado al arrancar y no se guarda: se apaga con
+// comprobado) y pide a Windows que no apague la pantalla. Apagado al arrancar y no se guarda: se apaga con
 // «activo no», desde la bandeja o al parar el puente. Con la sesión ya bloqueada no puede hacer nada. Úsalo solo en
 // un equipo tuyo: no se salta ninguna política de bloqueo que ponga una organización.
 //
-// Desde la 1.6.0 (8-12-2026), las herramientas del PC, todas con órdenes cerradas:
+// Desde la 1.6.0, las herramientas del PC, todas con órdenes cerradas:
 //   «salida lista» y «salida elegir salidaN»: la salida de audio (altavoces, cascos...). El móvil ve salida0, salida1...
 //       y el puente la pone como predeterminada para todo (IPolicyConfig, la interfaz que usan EarTrumpet y SoundSwitch).
 //   «micro silencio si|no»: silencia o activa todos los micrófonos activos a la vez (así da igual cuál use Teams).
@@ -61,16 +61,16 @@
 //       delante, como un mando de presentaciones.
 //   «vscode lista» y «vscode abrir proyN»: los proyectos recientes de VS Code (carpetas y espacios de trabajo), del más
 //       reciente al más antiguo. Se leen de su carpeta workspaceStorage, solo lectura (esta versión de VS Code ya no
-//       guarda «history.recentlyOpenedPathsList» en state.vscdb; visto el 8-12). El móvil nunca manda rutas.
+//       guarda «history.recentlyOpenedPathsList» en state.vscdb). El móvil nunca manda rutas.
 //
-// Desde la 1.7.0 (9-12-2026), el fondo de la webcam y el 4K (ver la sección «fondo de la webcam y 4K»):
+// Desde la 1.7.0, el fondo de la webcam y el 4K (ver la sección «fondo de la webcam y 4K»):
 //   «camara fondo ninguno|desenfocar»: con «desenfocar» el puente arranca webcam_fondo.py, que sirve la webcam
 //       «Note 10+» desde la app del móvil con el fondo desenfocado; con «ninguno», la webcam vuelve al asistente. Se
 //       guarda en fondo.txt. Mientras hay fondo, «camara usar|dejar» van a webcam_fondo, no al asistente.
 //   «camara 4k si|no»: si la cámara «Note 10+» ofrece 3840x2160 a Windows (C:\ProgramData\Note10Cam\ajustes.txt).
 //   El mensaje «camara» lleva además, dentro de «datos»: «fondo», «webcam_fondo» (el estado con fondo) y «k4».
 //
-// Desde la 1.8.0 (9-12-2026, se pidió para «hacerla espectacular»):
+// Desde la 1.8.0, los efectos de la webcam:
 //   «camara fondo reflex»: el fondo como el de una cámara réflex (desenfoque de disco, con las luces en círculos).
 //   «camara efecto encuadre|cara|ruido si|no» y «camara efecto luz 0..100»: encuadre automático (el móvil sigue a la
 //       persona con un recorte), exposición guiada por la cara, menos ruido y luz de relleno en la cara. Todo lo calcula
@@ -83,21 +83,21 @@
 //   «retorno empezar|parar|siguiente»: retorno.py manda al móvil, en pequeño, la ventana de la llamada de Teams (para
 //       ver a quien habla justo debajo de la lente). «siguiente» pasa a la otra ventana de Teams. Para con el enlace.
 //
-// 1.8.4 (21-12-2026): vuelve solo SIN CABLE. El USB-C del Note está roto y, cada vez que el móvil se reinicia, la
+// 1.8.4: vuelve solo SIN CABLE. Pensado para un móvil con el USB-C roto: cada vez que el móvil se reinicia, la
 //   depuración por WiFi de siempre (5555) se cierra. La app 1.0.3 enciende al arrancar la «Depuración inalámbrica»
 //   de Android; si el puente no encuentra el Note, la busca en la red (mDNS de adb, solo el servicio con el número
 //   de serie del Note: no recorre la red), se conecta (el portátil ya es de confianza: sin código), comprueba el
 //   número de serie, vuelve a abrir el 5555 por ella y la suelta. El asistente sigue con el 5555 como siempre.
 //   El cable roto a veces sale «medio vivo» (adb lo ve y no contesta): se le pide un «echo» antes de usarlo. Y si el
 //   cable sí funciona tras un reinicio, por él se abre también el 5555, para que la WiFi esté lista si el cable falla.
-// 1.8.3 (10-12-2026): «Mantener activo» se ve al encenderlo. El usuario lo encendió y, como el empujón de 1 px es
-//   invisible y solo llega tras 50 s quieto, creyó que no funcionaba. Ahora, al encenderlo (desde el móvil o la
+// 1.8.3: «Mantener activo» se ve al encenderlo. Como el empujón de 1 px es
+//   invisible y solo llega tras 50 s quieto, parecía que no funcionaba. Ahora, al encenderlo (desde el móvil o la
 //   bandeja), el cursor hace un zigzag corto de 15 px que se ve, vuelve a su sitio y el contador de inactividad de
 //   Windows se pone a cero en ese momento. Después sigue igual: 1 px cada vez que el portátil lleva 50 s sin uso.
-// 1.8.2 (9-12-2026): vale en cualquier PC. Todo se busca junto al puente: el Python de los ayudantes es el del
+// 1.8.2: vale en cualquier PC. Todo se busca junto al puente: el Python de los ayudantes es el del
 //   paquete (python\python.exe) o, si no lo hay, el del asistente (webcam\.venv); las transcripciones van a
 //   carpeta.txt o a %USERPROFILE%\Transcripciones.
-// 1.8.1 (9-12-2026): el interruptor del 4K vale solo. Windows mantiene creada la fuente de la cámara entre una app y
+// 1.8.1: el interruptor del 4K vale solo. Windows mantiene creada la fuente de la cámara entre una app y
 //   otra y la fuente solo mira ajustes.txt al crearse, así que tras «camara 4k si|no» el puente quita la cámara de
 //   Windows y la vuelve a poner en cuanto ninguna aplicación la está usando (nunca en mitad de una llamada).
 
@@ -337,7 +337,7 @@ static int preferencia(const std::string& serie) {   // 0 cable, 1 WiFi de siemp
 }
 
 // 1.8.4: el USB-C roto deja a veces el cable «medio vivo»: Windows y adb lo ven («device») pero no contesta a nada
-// (visto el 21-12 tras reiniciar el móvil: el puente se quedó 11 min atascado en él). Antes de usar el cable se le
+// (visto tras reiniciar el móvil: el puente se quedó 11 min atascado en él). Antes de usar el cable se le
 // pide un «echo» con 6 s de plazo; si no contesta, se aparta 5 min y se sigue por la WiFi. Al reabrir el 5555 por la
 // inalámbrica se reinicia el adb del móvil y el cable atascado desaparece de adb (comprobado), y el asistente también
 // pasa a la WiFi.
@@ -706,7 +706,7 @@ static std::vector<std::wstring> pendientes();
 
 // ------------------------------------------------------------------ modo de energía (1.3.0)
 // El «Modo de energía» de Configuración de Windows. Su API no está documentada pero es la que usa Configuración
-// (powrprof.dll, desde Windows 10 1709). Comprobado el 8-12 en este portátil sin administrador.
+// (powrprof.dll, desde Windows 10 1709). Comprobado sin administrador.
 static const GUID MODO_EFICIENCIA = {0x961cc777, 0x2547, 0x4f9d, {0x81, 0x74, 0x7d, 0x86, 0x18, 0x1b, 0x8a, 0x7a}};
 static const GUID MODO_RENDIMIENTO = {0xded574b5, 0x45a0, 0x4f42, {0x87, 0x37, 0x46, 0x34, 0x5c, 0x09, 0xc2, 0x38}};
 typedef DWORD(WINAPI* FnLeerModo)(GUID*);
@@ -1305,9 +1305,9 @@ static DWORD raizDe(const std::map<DWORD, Proc>& m, DWORD pid, const std::vector
     return mejor;
 }
 
-// Qué proceso escuchar. Puede haber varios árboles del mismo programa (el 7-12 había dos Edge: el del usuario y uno
+// Qué proceso escuchar. Puede haber varios árboles del mismo programa (en las pruebas había dos Edge: el del usuario y uno
 // sin ventana de otro programa, y además Opera): gana el que está sonando de verdad en cualquier salida (lo dice
-// «enviar_audio sesiones»); si no suena ninguno, el árbol con más procesos (no el primero de la lista: el 7-12,
+// «enviar_audio sesiones»); si no suena ninguno, el árbol con más procesos (no el primero de la lista: en las pruebas,
 // con todo callado, salió Opera en vez de Edge).
 static DWORD elegirProceso(const std::vector<std::wstring>& nombres, std::wstring& nombre) {
     auto m = procesos();
@@ -1592,7 +1592,7 @@ static bool escribirFichero(const std::wstring& ruta, const std::string& datos) 
 }
 static bool esCarpeta(const std::wstring& r) { DWORD a = GetFileAttributesW(r.c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
 
-// ------------------------------------------------------------------ fondo de la webcam y 4K (desde la 1.7.0, 9-12-2026)
+// ------------------------------------------------------------------ fondo de la webcam y 4K (desde la 1.7.0)
 // «Ninguno» (lo de siempre): la webcam la lleva el asistente, con scrcpy. «Desenfocar»: el puente arranca
 // webcam_fondo.py con el Python del asistente; le pide la webcam al asistente, tiene su propia sesión de la cámara
 // nativa y, cuando una aplicación de Windows la abre, la saca de la app del móvil con el fondo desenfocado (todo el
@@ -1847,7 +1847,7 @@ static void hiloFondo() {
 static bool leer4k() { return leerBytes(AJUSTES_CAMARA, 4096).find("4k=1") != std::string::npos; }
 static bool poner4k(bool si) { return escribirFichero(AJUSTES_CAMARA, si ? "4k=1\r\n" : "4k=0\r\n"); }
 
-// ¿La fuente de vídeo instalada ya lee ajustes.txt? (la de antes del 9-12 ofrece siempre el 4K)
+// ¿La fuente de vídeo instalada ya lee ajustes.txt? (las versiones antiguas ofrecen siempre el 4K)
 static bool dllCon4k() {
     static std::mutex mx;
     static FILETIME visto{};
@@ -1889,7 +1889,7 @@ static std::string mensajeCamara() {
     return "{\"t\":\"camara\",\"datos\":" + r.substr(0, fin) + extra + "}}";
 }
 
-// ------------------------------------------------------------------ EN DIRECTO, chuleta y retorno (1.8.0, 9-12-2026)
+// ------------------------------------------------------------------ EN DIRECTO, chuleta y retorno (1.8.0)
 // EN DIRECTO: cada 2 s se mira si una aplicación de Windows tiene abierta la webcam «Note 10+» (el estado «en_uso» del
 // que la lleve: webcam_fondo o el asistente) y el icono de la bandeja se pone rojo mientras tanto.
 static std::atomic<bool> g_enDirecto{false};

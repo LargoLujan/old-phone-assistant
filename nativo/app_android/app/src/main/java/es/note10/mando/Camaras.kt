@@ -5,7 +5,7 @@ import android.hardware.camera2.CameraManager
 import android.util.Log
 
 /**
- * Qué cámara de Android es cada lente de la app (1.0.7, 21-12-2026), para cualquier móvil y no solo el Note 10+, que
+ * Qué cámara de Android es cada lente de la app (desde la 1.0.7), para cualquier móvil y no solo el Note 10+, que
  * tenía los números fijos (principal 0, delantera 1, gran angular 2):
  * - «back»: la primera trasera que Android deja abrir a las apps (en casi todos los móviles, la 0);
  * - «front»: la primera delantera;

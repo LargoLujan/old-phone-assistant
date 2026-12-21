@@ -1,4 +1,4 @@
-"""retorno.py: la ventana de la llamada de Teams, en pequeño, en la pantalla del móvil (9-12-2026, puente 1.8.0).
+"""retorno.py: la ventana de la llamada de Teams, en pequeño, en la pantalla del móvil (puente 1.8.0).
 
 Para ver a quien habla justo debajo de la lente del Note mientras se mira a cámara. Lo arranca el puente con
 «retorno empezar» (la pantalla «Modo llamada» de la app) y lo para con su evento «parar».
@@ -36,7 +36,7 @@ import av
 import numpy as np
 
 VERSION = "1.0.1"
-# 1.0.1 (9-12-2026): adb se busca junto al paquete (dos carpetas por encima de este fichero), no en una ruta fija
+# 1.0.1: adb se busca junto al paquete (dos carpetas por encima de este fichero), no en una ruta fija
 ADB = str(Path(__file__).resolve().parents[2] / "scrcpy-win64-v5.0.1" / "adb.exe")
 ENCHUFE = "note10mando_retorno"
 ANCHO, ALTO, FPS = 640, 360, 10

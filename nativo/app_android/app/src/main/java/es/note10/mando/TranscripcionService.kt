@@ -35,7 +35,7 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 
 /**
- * La transcripción del sonido del portátil (pestaña Transcripción, desde el 7-12-2026). Servicio en primer plano:
+ * La transcripción del sonido del portátil (pestaña Transcripción). Servicio en primer plano:
  * sigue con la pantalla apagada o con la app en segundo plano.
  *
  * Orden de las cosas: carga los modelos, abre su socket «note10mando_audio» (solo acepta a adb) y SOLO ENTONCES
@@ -43,7 +43,7 @@ import kotlin.concurrent.thread
  * «adb forward». Para parar, el hilo que lee el audio deja de leer y cierra el socket: enviar_audio ve que no puede
  * enviar y termina solo (y el puente lo para si no).
  *
- * Es el código medido el 7-12 (Voz.kt) con sus condiciones: el directo (Kroko + Silero) se crea en un hilo con
+ * Es el código medido (Voz.kt) con sus condiciones: el directo (Kroko + Silero) se crea en un hilo con
  * prioridad de audio, Parakeet y CAM++ con la normal (los hilos de ONNX Runtime heredan la del que crea el modelo);
  * Oido y Juntador solo se tocan desde el hilo que lee.
  */
