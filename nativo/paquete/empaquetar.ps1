@@ -6,7 +6,7 @@
 param([string]$Salida, [switch]$SinZip)
 $ErrorActionPreference = 'Stop'
 $r = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path          # la carpeta del proyecto
-if (-not $Salida) { $Salida = "$r_paquete" }
+if (-not $Salida) { $Salida = "${r}_paquete" }
 $plantilla = Join-Path $PSScriptRoot 'plantilla'
 $dest = Join-Path $Salida 'OldPhoneAssistant'
 function Paso($t) { Write-Host "· $t" }
@@ -24,7 +24,8 @@ $lista = @(
     'nativo\puente_portatil\puente.exe', 'nativo\puente_portatil\retorno.py', 'nativo\puente_portatil\webcam_fondo.py',
     'nativo\audio_portatil\enviar_audio.exe',
     'camara_nativa\instalar_camara.ps1', 'camara_nativa\desinstalar_camara.ps1',
-    'camara_nativa\fuente\x64\Release\VCamSampleSource.dll', 'camara_nativa\fuente\x64\Release\VCamSample.exe'
+    'camara_nativa\fuente\x64\Release\VCamSampleSource.dll', 'camara_nativa\fuente\x64\Release\VCamSample.exe',
+    'camara_nativa\fuente\LICENSE', 'LICENSE', 'THIRD_PARTY_NOTICES.md'
 )
 foreach ($f in $lista) {
     $a = Join-Path $dest $f
@@ -44,7 +45,28 @@ foreach ($n in 'Instalar', 'Desinstalar') {
     $cmd = "@echo off`r`npowershell -NoProfile -ExecutionPolicy Bypass -File `"%~dp0$($n.ToLower()).ps1`" %*`r`necho.`r`npause`r`n"
     [IO.File]::WriteAllText((Join-Path $dest "$n.cmd"), $cmd, [Text.Encoding]::ASCII)
 }
-Paso "Ficheros del Mando copiados ($($lista.Count + 8)); app: $($apk.Name)."
+# Las .exe/.dll que se compilan aquí llevan dentro la ruta completa de su .pdb (la carpeta del proyecto en este PC).
+# En el paquete se deja solo el nombre del fichero: Windows no la usa al cargarlos, solo un depurador.
+# Las de scrcpy (adb) no se tocan: son de otros.
+function QuitarRutaPdb([string]$fichero) {
+    $b = [IO.File]::ReadAllBytes($fichero)
+    $s = [Text.Encoding]::GetEncoding(28591).GetString($b)   # latin1: un byte, un carácter
+    $n = 0
+    foreach ($m in [regex]::Matches($s, 'RSDS[\s\S]{20}([^\x00]+\.pdb)\x00')) {
+        $g = $m.Groups[1]; $nuevo = [Text.Encoding]::ASCII.GetBytes([IO.Path]::GetFileName($g.Value))
+        for ($i = 0; $i -lt $g.Length; $i++) { $b[$g.Index + $i] = if ($i -lt $nuevo.Length) { $nuevo[$i] } else { 0 } }
+        $n++
+    }
+    # y las rutas de los .cpp/.h que guarda WIL para sus mensajes de error: quedan relativas a la carpeta del proyecto
+    foreach ($m in [regex]::Matches($s, [regex]::Escape("$r\") + '[^\x00]*', 'IgnoreCase')) {
+        $nuevo = [Text.Encoding]::ASCII.GetBytes($m.Value.Substring($r.Length + 1))
+        for ($i = 0; $i -lt $m.Length; $i++) { $b[$m.Index + $i] = if ($i -lt $nuevo.Length) { $nuevo[$i] } else { 0 } }
+        $n++
+    }
+    if ($n) { [IO.File]::WriteAllBytes($fichero, $b) }
+}
+foreach ($f in Get-ChildItem $dest -Recurse -File -Include *.exe, *.dll | Where-Object { $_.FullName -notlike "$dest\scrcpy-*" }) { QuitarRutaPdb $f.FullName }
+Paso "Ficheros propios copiados ($((Get-ChildItem $dest -Recurse -File).Count)); app: $($apk.Name)."
 
 # 2) Python propio
 $base = ((Get-Content (Join-Path $r 'webcam\.venv\pyvenv.cfg')) -match '^home = ' | Select-Object -First 1) -replace '^home = ', ''
@@ -79,6 +101,11 @@ $nuestros = Get-ChildItem $dest -Recurse -File | Where-Object { $_.FullName -not
 $malos = $nuestros | Where-Object { $_.Extension -in '.py', '.ps1', '.txt', '.html', '.cmd', '.json' } |
     Select-String -Pattern (@([regex]::Escape($env:USERNAME), '192\.168\.', [regex]::Escape($r)) + @(Get-Content (Join-Path $r 'nativo\puente_portatil\movil.txt') -ErrorAction SilentlyContinue | ForEach-Object { [regex]::Escape($_.Trim()) })) | ForEach-Object { "$($_.Path.Substring($dest.Length + 1)):$($_.LineNumber): $($_.Line.Trim())" }
 $imagenes = $nuestros | Where-Object { $_.Extension -in '.png', '.jpg', '.jpeg', '.bmp', '.gif', '.mp4', '.h264', '.webm' -and $_.FullName -notlike "$dest\nativo\puente_portatil\iconos\*" }
+$rutas = @([regex]::Escape($r), [regex]::Escape($env:USERNAME))
+$binarios = $nuestros | Where-Object { $_.Extension -in '.exe', '.dll' -and $_.FullName -notlike "$dest\scrcpy-*" } | Where-Object {
+    $by = [IO.File]::ReadAllBytes($_.FullName); $s = [Text.Encoding]::GetEncoding(28591).GetString($by) + [Text.Encoding]::Unicode.GetString($by)
+    $rutas | Where-Object { $s -match $_ } }
+if ($binarios) { Write-Host "OJO, binarios con rutas de este portátil:" -ForegroundColor Yellow; $binarios.FullName }
 $ajenos = $nuestros | Where-Object { $_.Name -match 'ajustes|clave|\.log$|copiados|inventario|fondo\.txt|carpeta\.txt|micro\.txt' }
 if ($malos) { Write-Host "OJO, textos con datos de este portátil:" -ForegroundColor Yellow; $malos }
 if ($imagenes) { Write-Host "OJO, imágenes en el paquete:" -ForegroundColor Yellow; $imagenes.FullName }
