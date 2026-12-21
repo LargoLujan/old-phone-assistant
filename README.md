@@ -35,7 +35,7 @@ Android app (Kotlin)  ⇄  adb (USB cable or WiFi debugging)  ⇄  PC bridge (C+
   build** for now.
 - The app has no Internet permission: nothing leaves your devices.
 - The bridge uses **one phone only**: the first phone with the app that you connect by cable (saved in `movil.txt`).
-  It never connects to any other device on the network.
+  Over the network it only accepts that phone, checked by its serial number.
 
 ## Requirements
 
@@ -56,18 +56,24 @@ Android app (Kotlin)  ⇄  adb (USB cable or WiFi debugging)  ⇄  PC bridge (C+
 
 ## Build from source
 
-- **App**: `nativo\compilar.ps1`. `nativo\descargar.py` downloads JDK 17, Gradle and the Android SDK and checks their
-  hashes.
+- **App**: `nativo\descargar.py` downloads JDK 17, Gradle, the Android SDK and the sherpa-onnx libraries and models,
+  and checks their hashes. Before the first build, copy `libonnxruntime.so` and `libsherpa-onnx-jni.so` from
+  `jniLibs/arm64-v8a/` in `sherpa-onnx-v2.0.3-android.tar.bz2` to `nativo/app_android/app/src/main/jniLibs/arm64-v8a/`.
+  Then run `nativo\compilar.ps1`.
 - **Bridge**: `nativo\puente_portatil\compilar.bat`, with the Visual Studio 2019 Build Tools.
-- **Camera**: `camara_nativa\fuente\VCamSample.sln`. Install it with `camara_nativa\instalar_camara.ps1`, which asks
+- **Camera**: `camara_nativa\fuente\VCamSample.sln`. Visual Studio restores its NuGet packages (C++/WinRT and WIL)
+  when it builds; from the command line, run `nuget restore` first. Install it with `camara_nativa\instalar_camara.ps1`, which asks
   for administrator rights.
 - **Windows package**: `nativo\paquete\empaquetar.ps1`.
+
+Building everything from a clean clone has not been tested yet.
 
 ## Limitations
 
 - **Only tested on a Galaxy Note 10+.**
   - With effects on, the app picks cameras by type (front, back, wide), so other phones should work.
   - The "no effects" mode (the assistant with scrcpy) still uses the Note 10+ camera numbers and sizes.
+- WiFi worked with earlier versions of the bridge; the current one (1.9.0) has only been tested by cable so far.
 - The app and its messages are in Spanish only.
 - It needs the debug app and developer options, so it is not on Google Play yet.
 - Transcription models are not installed automatically.

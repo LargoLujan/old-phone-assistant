@@ -34,7 +34,7 @@ App de Android (Kotlin)  ⇄  adb (cable USB o depuración por WiFi)  ⇄  puent
   depuración**.
 - La app no tiene permiso de Internet: nada sale de tus aparatos.
 - El puente solo usa **un móvil**: el primero con la app que conectes por cable (queda guardado en `movil.txt`). Por la
-  red no se conecta a ningún otro aparato.
+  red solo acepta ese móvil, comprobado por su número de serie.
 
 ## Requisitos
 
@@ -55,12 +55,17 @@ App de Android (Kotlin)  ⇄  adb (cable USB o depuración por WiFi)  ⇄  puent
 
 ## Compilar desde el código
 
-- **App**: `nativo\compilar.ps1`. El JDK 17, Gradle y el SDK de Android los baja `nativo\descargar.py`, que comprueba
-  sus hashes.
+- **App**: `nativo\descargar.py` baja el JDK 17, Gradle, el SDK de Android y las librerías y modelos de sherpa-onnx,
+  y comprueba sus hashes. Antes de la primera compilación, copia `libonnxruntime.so` y `libsherpa-onnx-jni.so` de
+  `jniLibs/arm64-v8a/` dentro de `sherpa-onnx-v2.0.3-android.tar.bz2` a `nativo/app_android/app/src/main/jniLibs/arm64-v8a/`.
+  Luego ejecuta `nativo\compilar.ps1`.
 - **Puente**: `nativo\puente_portatil\compilar.bat`, con las Build Tools de Visual Studio 2019.
-- **Cámara**: `camara_nativa\fuente\VCamSample.sln`. Se instala con `camara_nativa\instalar_camara.ps1`, que pide
+- **Cámara**: `camara_nativa\fuente\VCamSample.sln`. Visual Studio recupera sus paquetes NuGet (C++/WinRT y WIL) al
+  compilar; desde la línea de órdenes, ejecuta antes `nuget restore`. Se instala con `camara_nativa\instalar_camara.ps1`, que pide
   permiso de administrador.
 - **Paquete para Windows**: `nativo\paquete\empaquetar.ps1`.
+
+Todavía no se ha probado a compilarlo todo desde una copia limpia del repositorio.
 
 ## Limitaciones
 
@@ -68,6 +73,7 @@ App de Android (Kotlin)  ⇄  adb (cable USB o depuración por WiFi)  ⇄  puent
   - Con efectos, la app elige las cámaras por su tipo (delantera, trasera, gran angular), así que debería valer en
     otros móviles.
   - El modo «sin efectos» (el asistente con scrcpy) aún usa los números de cámara y los tamaños del Note 10+.
+- La WiFi funcionaba con versiones anteriores del puente; la actual (1.9.0) de momento solo se ha probado por cable.
 - La app y los mensajes solo están en castellano.
 - Hace falta la app de depuración y las opciones de desarrollador, así que todavía no está en Google Play.
 - Los modelos de transcripción no se instalan solos.

@@ -27,11 +27,13 @@ own license.
 | [scrcpy](https://github.com/Genymobile/scrcpy) 5.0.1: `adb.exe`, its DLLs and `scrcpy-server` | Apache License 2.0 (`scrcpy-win64-v5.0.1/LICENSE.txt`) |
 | Python 3.12 | PSF License (`python/LICENSE.txt`) |
 | [PyAV](https://github.com/PyAV-Org/PyAV) | BSD-3-Clause |
-| FFmpeg libraries bundled in the PyAV wheel (`av.libs`) | Their own licenses (FFmpeg is LGPL-2.1-or-later or GPL, depending on how it was built); see the PyAV project |
+| FFmpeg libraries bundled in the PyAV wheel (`python/Lib/site-packages/av.libs`) | FFmpeg reports LGPL-3.0-or-later for this build |
+| Other libraries in the same `av.libs` folder: x264 and x265 | GPL-2.0-or-later |
+| libvpx, dav1d, Opus, SVT-AV1, libwebp, VMAF, libvpl, zlib, libiconv and the MinGW runtime (same folder) | Each under its own license (BSD-style, zlib, LGPL, or GPL with the GCC runtime exception) |
 | [NumPy](https://numpy.org/) | BSD-3-Clause and the licenses of its bundled parts |
 | [Pillow](https://python-pillow.org/) | MIT-CMU |
 
-The license file of each Python package is in its `*.dist-info` folder inside `python/Lib/site-packages/`.
+The license file of each Python package is in its `*.dist-info` folder inside `python/Lib/site-packages/`. The FFmpeg and codec libraries are the ones published in the PyAV 19.0.2 wheel for Windows, unchanged; their source code and build scripts are available from the [PyAV](https://github.com/PyAV-Org/PyAV) and [pyav-ffmpeg](https://github.com/PyAV-Org/pyav-ffmpeg) projects. Old Phone Assistant only uses them to decode the H.264 video from the phone.
 
 ## Downloaded separately, not included
 
